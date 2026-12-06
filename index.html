@@ -1,104 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><meta name="description" content="A special birthday celebration for Kanishka. Built with love, hard hats and big dreams.">
-<title>Project Kanishka — Built for Greatness</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820"><meta name="description" content="A construction-site birthday surprise for Kanishka.">
+<title>Project KANISHKA — Birthday Build</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-:root{--ink:#101820;--panel:#17232c;--yellow:#ffd447;--cream:#fff8e8;--muted:#a9b4ba;--line:rgba(255,255,255,.12);--orange:#ff874a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:Manrope, sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%);z-index:-1}
-a{color:inherit}.mono{font-family:"DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.03em}.brand-mark{width:38px;height:38px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;border-radius:10px;font-size:20px;transform:rotate(-5deg)}
-.nav-tag{font:11px "DM Mono";color:var(--muted);letter-spacing:.14em}
-.hero{min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:20px;padding:70px 0 88px;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,212,71,.35);padding:10px 13px;border-radius:4px;color:var(--yellow);font:11px "DM Mono";letter-spacing:.13em}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px var(--yellow);animation:pulse 1.6s infinite}
-h1{font:700 clamp(54px,7.6vw,100px)/.94 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:28px 0 22px}
-h1 span{color:var(--yellow);display:block}
-.lead{max-width:490px;color:#bdc6c8;font-size:16px;line-height:1.8}
-.hero-actions{display:flex;gap:14px;align-items:center;margin-top:34px;flex-wrap:wrap}
-.btn{border:0;text-decoration:none;cursor:pointer;padding:16px 21px;font:800 12px Manrope;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;transition:.2s}
-.btn-primary{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 #9f8124}.btn-primary:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #9f8124}
-.btn-quiet{color:var(--cream);border:1px solid var(--line);background:transparent}.btn-quiet:hover{border-color:var(--yellow);color:var(--yellow)}
-.visual{position:relative;min-height:470px;display:grid;place-items:center}
-.blueprint{position:absolute;width:100%;height:100%;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(36,67,80,.4),rgba(16,24,32,.1));clip-path:polygon(8% 0,100% 0,100% 88%,91% 100%,0 100%,0 10%)}
-.blueprint:before,.blueprint:after{content:"";position:absolute;border:1px dashed rgba(255,212,71,.2);inset:22px}
-.blueprint:after{inset:44px}
-.art{width:100%;max-width:550px;z-index:1;filter:drop-shadow(0 25px 35px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
-.stamp{position:absolute;right:0;bottom:23px;z-index:2;background:var(--yellow);color:var(--ink);padding:13px 17px;transform:rotate(-5deg);font:700 11px "DM Mono";letter-spacing:.1em;box-shadow:5px 5px 0 rgba(0,0,0,.25)}
-.measure{position:absolute;color:rgba(255,255,255,.35);font:10px "DM Mono";letter-spacing:.12em}.measure.top{top:13px;left:25px}.measure.bottom{bottom:13px;left:25px}
-.ticker{overflow:hidden;background:var(--yellow);color:var(--ink);padding:14px 0;transform:rotate(-1deg) scale(1.02);margin:0 0 88px}
-.ticker-track{display:flex;width:max-content;animation:marquee 24s linear infinite;font:700 13px "DM Mono";letter-spacing:.12em}.ticker-track span{padding:0 24px}
-.section{padding:15px 0 95px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
-.kicker{color:var(--yellow);font:11px "DM Mono";letter-spacing:.15em}
-h2{font:700 clamp(32px,4.5vw,54px)/1.05 "Space Grotesk";letter-spacing:-.045em;margin:12px 0 0}
-.section-note{max-width:300px;color:var(--muted);font-size:13px;line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);padding:25px;min-height:195px;position:relative;overflow:hidden}
-.card:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(255,212,71,.14);border-radius:50%;right:-40px;bottom:-50px;box-shadow:0 0 0 14px rgba(255,212,71,.025),0 0 0 29px rgba(255,212,71,.02)}
-.card-num{color:var(--yellow);font:11px "DM Mono"}.card-icon{font-size:28px;margin:18px 0 10px}.card h3{font:700 18px "Space Grotesk";margin:0 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0;max-width:280px}
-.wish{margin:5px 0 100px;background:var(--yellow);color:var(--ink);padding:clamp(30px,6vw,72px);position:relative;overflow:hidden}
-.wish:after{content:"HBD";position:absolute;right:-5px;bottom:-70px;font:700 220px "Space Grotesk";letter-spacing:-.1em;color:rgba(16,24,32,.06);pointer-events:none}
-.wish .kicker{color:#67551a}.wish h2{max-width:760px;font-size:clamp(38px,6vw,70px)}.wish p{max-width:650px;line-height:1.9;font-size:15px;color:#3f3a29}
-.signature{font:700 13px "DM Mono";letter-spacing:.1em;text-transform:uppercase;margin-top:30px}
-footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:10px "DM Mono";letter-spacing:.1em;text-transform:uppercase}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.piece{position:absolute;top:-20px;width:9px;height:13px;animation:fall linear forwards}
-@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes marquee{to{transform:translateX(-50%)}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
-@media(max-width:760px){.wrap{width:min(100% - 32px,560px)}nav{height:68px}.nav-tag{font-size:9px}.hero{grid-template-columns:1fr;padding:58px 0 65px;gap:5px}.visual{min-height:340px;margin-top:12px}.art{max-width:440px}.stamp{right:2px;bottom:7px}.ticker{margin-bottom:70px}.section-head{display:block}.section-note{margin-top:14px}.cards{grid-template-columns:1fr}.card{min-height:160px}.wish{margin-bottom:70px}.wish:after{font-size:130px;bottom:-35px}footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div id="confetti"></div>
-<div class="wrap">
-<nav><div class="brand"><div class="brand-mark">✦</div><span>THE KANISHKA PROJECT</span></div><div class="nav-tag">EST. TODAY · BUILT WITH LOVE</div></nav>
-<main>
-<section class="hero">
-<div>
-<div class="eyebrow"><i class="dot"></i> SITE STATUS: CELEBRATION IN PROGRESS</div>
-<h1>HAPPY<br><span>BIRTHDAY,</span>KANISHKA.</h1>
-<p class="lead">Today, the plans are approved, the hard hat is on, and the whole site is celebrating one legendary human. Here's to another year of building bigger dreams and making every blueprint count.</p>
-<div class="hero-actions"><button class="btn btn-primary" id="celebrate">START THE CELEBRATION <span>↗</span></button><a class="btn btn-quiet" href="#message">READ YOUR NOTE ↓</a></div>
-</div>
-<div class="visual">
-<div class="blueprint"></div><div class="measure top">DRAWING NO. 007 · REV. 01</div><div class="measure bottom">ALL SYSTEMS: GO</div>
-<svg class="art" viewBox="0 0 560 470" role="img" aria-label="Illustration of a construction crane lifting a birthday gift above a construction site">
-<defs><linearGradient id="gift" x1="0" x2="1"><stop stop-color="#ff874a"/><stop offset="1" stop-color="#ffb06e"/></linearGradient><linearGradient id="steel" x1="0" x2="1"><stop stop-color="#ffd447"/><stop offset="1" stop-color="#d99e24"/></linearGradient></defs>
-<path d="M35 405H525" stroke="#71828a" stroke-width="3"/><path d="M72 405l24-32h66l22 32M360 405l22-32h68l22 32" fill="#253943" stroke="#60747d" stroke-width="2"/>
-<path d="M405 402V70" stroke="url(#steel)" stroke-width="13"/><path d="M405 70L100 70" stroke="url(#steel)" stroke-width="12"/><path d="M100 70l34-22h243l28 22" fill="none" stroke="#ffd447" stroke-width="8"/>
-<path d="M405 70L330 20M405 70L475 36" stroke="#ffd447" stroke-width="7"/><path d="M130 70L405 70 330 20H130Z" fill="none" stroke="#ffdf72" stroke-width="2" opacity=".5"/>
-<path d="M405 82V180" stroke="#e7edf0" stroke-width="2"/><path d="M395 180q10 20 20 0" fill="none" stroke="#e7edf0" stroke-width="3"/>
-<path d="M390 188h30v29h-30z" fill="url(#gift)" stroke="#fff0cf" stroke-width="2"/><path d="M402 188v29M390 198h30" stroke="#fff0cf" stroke-width="4"/><path d="M405 188c-20-15-20-23-9-23 9 0 9 12 9 12s1-12 10-12c12 0 10 9-10 23" fill="#ff874a" stroke="#fff0cf" stroke-width="2"/>
-<path d="M405 230L405 402M389 402l16-172 16 172M405 280l-35 122M405 280l35 122M405 330l-22 72M405 330l22 72" fill="none" stroke="#ffd447" stroke-width="4"/>
-<path d="M78 365h100v40H78z" fill="#243640" stroke="#60747d" stroke-width="2"/><path d="M90 365v-35h75v35" fill="#334c57" stroke="#71828a" stroke-width="2"/><path d="M100 330v-25h55v25" fill="#ffd447"/><path d="M111 305l16-21 16 21" fill="#ff874a"/>
-<path d="M215 405V330h76v75" fill="#263b46" stroke="#6c8189" stroke-width="2"/><path d="M205 330l48-42 48 42" fill="#ff874a" stroke="#ffd2a6" stroke-width="2"/><path d="M245 405v-43h18v43" fill="#ffd447"/><rect x="228" y="345" width="14" height="14" fill="#ffd447"/><rect x="264" y="345" width="14" height="14" fill="#ffd447"/>
-<circle cx="85" cy="245" r="5" fill="#ffd447"/><circle cx="478" cy="145" r="4" fill="#ff874a"/><path d="M65 270l8-8 8 8-8 8zM480 260l7-7 7 7-7 7z" fill="#ffd447"/>
-<text x="405" y="445" text-anchor="middle" fill="#a9b4ba" font-family="monospace" font-size="10" letter-spacing="3">PROJECT: GREATNESS</text>
-</svg><div class="stamp">100% AWESOME<br>✓ QUALITY APPROVED</div>
-</div>
-</section>
-</main>
-</div>
-<div class="ticker"><div class="ticker-track"><span>HARD HAT ON</span><span>✦</span><span>DREAMS UNDER CONSTRUCTION</span><span>✦</span><span>BUILT TO LAST</span><span>✦</span><span>HAPPY BIRTHDAY KANISHKA</span><span>✦</span><span>HARD HAT ON</span><span>✦</span><span>DREAMS UNDER CONSTRUCTION</span><span>✦</span><span>BUILT TO LAST</span><span>✦</span><span>HAPPY BIRTHDAY KANISHKA</span><span>✦</span></div></div>
-<div class="wrap">
-<section class="section">
-<div class="section-head"><div><div class="kicker">/ THE PROJECT PLAN</div><h2>Another year.<br>New heights.</h2></div><p class="section-note">The best things aren't built overnight. Here's to the next chapter being your strongest one yet.</p></div>
-<div class="cards">
-<article class="card"><div class="card-num">01 / FOUNDATION</div><div class="card-icon">🧱</div><h3>Strong foundations</h3><p>May your health, happiness and people around you keep you grounded and strong.</p></article>
-<article class="card"><div class="card-num">02 / BLUEPRINT</div><div class="card-icon">📐</div><h3>Bigger blueprints</h3><p>May every bold idea find its way into the real world, one brilliant step at a time.</p></article>
-<article class="card"><div class="card-num">03 / GRAND OPENING</div><div class="card-icon">🏗️</div><h3>Unreal milestones</h3><p>May this year bring well-earned wins, unforgettable memories and reasons to celebrate.</p></article>
-</div>
-</section>
-<section class="wish" id="message"><div class="kicker">/ A NOTE FROM YOUR PEOPLE</div><h2>Keep building a life that makes you proud.</h2><p>Wishing you a year full of good health, peaceful days, exciting opportunities and success that feels as good as it looks. May the tough days make you wiser, the good days make you grateful, and may you always have your favourite people cheering you on. Keep being you, Kanishka. The world is your construction site — make something wonderful out of it.</p><div class="signature">With lots of love · Happy Birthday, Jijaji! ✦</div></section>
-<footer><span>© THE KANISHKA PROJECT · BIRTHDAY EDITION</span><span>DESIGNED TO CELEBRATE · BUILT WITH LOVE</span></footer>
-</div>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+:root{--ink:#111b22;--paper:#f4efe3;--yellow:#ffc928;--orange:#f07836;--muted:#aeb9bb;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--ink);color:var(--paper);font-family:Manrope,system-ui,sans-serif}body{overflow-x:hidden}#scene{position:fixed;inset:0;z-index:0}#scene canvas{display:block;width:100%;height:100%}.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,4vw,48px);pointer-events:none}.topbar,.hero,.bottom{pointer-events:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#d7dedb}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:29px;height:29px;border:1px solid var(--yellow);display:grid;place-items:center;color:var(--yellow);font-size:16px}.status{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#8fd29a;box-shadow:0 0 12px #8fd29a}.hero{width:min(720px,100%);margin:auto 0; padding:clamp(36px,8vh,90px) 0 70px}.eyebrow{font:11px 'DM Mono',monospace;color:var(--yellow);letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:34px;height:1px;background:var(--yellow)}h1{font:700 clamp(58px,11vw,140px)/.88 Oswald,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:22px 0 18px;text-shadow:0 10px 50px #0008}.h1-outline{color:transparent;-webkit-text-stroke:1.5px var(--paper)}.sub{max-width:440px;color:#c2ccca;font-size:clamp(14px,1.6vw,17px);line-height:1.8;margin:0 0 28px}.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.btn{border:0;padding:15px 21px;background:var(--yellow);color:#172027;font:700 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s;box-shadow:5px 5px 0 #a56b12}.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #a56b12}.btn.secondary{background:transparent;color:var(--paper);border:1px solid #788588;box-shadow:none}.btn.secondary:hover{border-color:var(--yellow);color:var(--yellow)}.bottom{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:auto;font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#aab6b5;text-transform:uppercase}.specs{display:flex;gap:24px;flex-wrap:wrap}.spec b{display:block;color:var(--paper);font-size:13px;margin-top:6px;letter-spacing:.03em}.scrollhint{text-align:right}.scrollhint span{display:block;color:var(--yellow);font-size:18px;margin-top:4px}.overlay{position:fixed;inset:0;z-index:5;background:#0b1218eF;display:none;align-items:center;justify-content:center;padding:22px}.overlay.show{display:flex}.letter{position:relative;width:min(620px,100%);padding:clamp(28px,6vw,58px);background:var(--paper);color:#172027;box-shadow:14px 14px 0 var(--yellow);transform:translateY(18px);opacity:0;transition:.45s}.overlay.show .letter{transform:none;opacity:1}.letter-tag{font:11px 'DM Mono',monospace;letter-spacing:.18em;color:#b36d1a;text-transform:uppercase}.letter h2{font:700 clamp(40px,8vw,76px)/.95 Oswald,sans-serif;text-transform:uppercase;margin:18px 0}.letter p{font-size:15px;line-height:1.9;color:#48545a}.signature{font:600 14px 'DM Mono',monospace;margin-top:28px}.close{position:absolute;right:18px;top:16px;background:none;border:0;font-size:25px;cursor:pointer;color:#172027}.ribbon{display:inline-block;background:var(--yellow);padding:7px 10px;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}.mobile-tip{display:none}
+@media(max-width:650px){main{padding:20px}.topbar{font-size:9px}.topbar .status{font-size:0}.hero{padding:42vh 0 60px}h1{font-size:clamp(58px,17vw,96px)}.sub{max-width:330px;font-size:14px}.bottom{align-items:start;flex-direction:column}.scrollhint{display:none}.specs{gap:18px}.mobile-tip{display:block;font:9px 'DM Mono',monospace;color:#9eaaa9;margin-top:18px;letter-spacing:.08em}.btn{padding:14px 16px}}
+</style></head>
+<body><div id="scene" aria-label="Interactive miniature construction site"></div><div class="grain"></div>
+<main><header class="topbar"><div class="brand"><div class="brand-mark">K</div><span>BuildCo · Special Projects Division</span></div><div class="status"><i class="dot"></i> Site status: celebration ready</div></header>
+<section class="hero"><div class="eyebrow">Project no. 07 · commissioned with love</div><h1>HAPPY<br><span class="h1-outline">BIRTHDAY</span></h1><p class="sub">Today, the whole site is on hold for one very important milestone. The crew has clocked in, the lights are on, and this build has only one name on the blueprint.</p><div class="cta-row"><button class="btn" id="reveal">▶ &nbsp; Open the birthday brief</button><button class="btn secondary" id="sound">♫ &nbsp; Enable site sounds</button></div><div class="mobile-tip">DRAG TO ROTATE THE SITE · PINCH TO ZOOM</div></section>
+<footer class="bottom"><div class="specs"><div class="spec">Project owner<b>Kanishka</b></div><div class="spec">Project type<b>One-of-one human</b></div><div class="spec">Completion date<b>Today. Obviously.</b></div></div><div class="scrollhint">A little site inspection never hurt<span>↓</span></div></footer></main>
+<div class="overlay" id="overlay"><article class="letter"><button class="close" id="close" aria-label="Close">×</button><div class="letter-tag">Official birthday completion certificate</div><h2>Site cleared.<br>Legend status: <span style="color:#d18b00">confirmed.</span></h2><p>Dear Kanishka Jijaji,</p><p>Another year added to the blueprint, another level unlocked. Wishing you a year filled with strong foundations, bigger dreams, good health, peaceful days, and success that keeps rising higher than any crane on this site.</p><p>May every plan find its footing, every challenge become a stepping stone, and every day bring a reason to celebrate. Keep building a life you love.</p><div class="ribbon">No delays · Only good things ahead</div><div class="signature">With love & best wishes,<br>Your family ❤️</div></article></div>
 <script>
-const btn=document.getElementById('celebrate'),layer=document.getElementById('confetti');
-function celebrate(){const colors=['#ffd447','#ff874a','#fff8e8','#8ed6c4','#8ab4f8'];for(let i=0;i<115;i++){const p=document.createElement('i');p.className='piece';p.style.left=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDuration=(2.4+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*.7)+'s';p.style.transform='rotate('+Math.random()*360+'deg)';layer.appendChild(p);setTimeout(()=>p.remove(),6500)}btn.innerHTML='LET’S GOOOO! ✦';setTimeout(()=>btn.innerHTML='CELEBRATE AGAIN ↗',1800)}
-btn.addEventListener('click',celebrate);
-</script>
-</body></html>
+(()=>{'use strict';const host=document.getElementById('scene');let scene,camera,renderer,clock,crane,hook,excavator,confetti=[],raf;let pointer={down:false,x:0,y:0,theta:-.62,phi:1.05,r:32};let soundOn=false,audioCtx=null;
+const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function box(g,m,x,y,z,sx,sy,sz){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
+function cyl(g,m,x,y,z,rt,rb,h,n=12){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
+function beam(g,m,a,b,r=.055){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),m);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;g.add(o);return o}
+function makeCrane(){const g=new THREE.Group(),yellow=mat(0xffc928,.38,.45),dark=mat(0x303b40,.55,.65),cable=mat(0x171e22,.6,.5);box(g,yellow,0,10,0,.62,1.1,.62);box(g,dark,0,9.3,0,1.1,.22,1.1);beam(g,yellow,[0,10.4,0],[0,23,0],.23);for(let y=11;y<23;y+=1.25){beam(g,dark,[-.28,y,0],[.28,y+1.25,0],.045);beam(g,dark,[.28,y,0],[-.28,y+1.25,0],.045}beam(g,yellow,[0,22.5,0],[11,22.5,0],.2);beam(g,yellow,[0,22.5,0],[-7,22.5,0],.18);beam(g,dark,[0,10.8,0],[11,22.5,0],.07);beam(g,dark,[0,10.8,0],[-7,22.5,0],.07);for(let x=-6.5;x<11;x+=1.1)beam(g,dark,[x,22.5,0],[x+.6,21.8,0],.025);beam(g,cable,[8.8,22.4,0],[8.8,15,0],.035);const hookGroup=new THREE.Group();hookGroup.position.set(8.8,15,0);cyl(hookGroup,dark,0,-.28,0,.13,.13,.45);beam(hookGroup,yellow,[0,-.5,0],[.23,-.85,0],.055);g.add(hookGroup);hook=hookGroup;return g}
+function makeExcavator(){const g=new THREE.Group(),yellow=mat(0xf4b91c,.42,.3),glass=mat(0x243b45,.22,.4),rubber=mat(0x202629,.95);box(g,rubber,0,.55,0,3.4,.55,1.1);for(let x of [-1.15,1.15]){const track=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.2,16),rubber);track.rotation.z=Math.PI/2;track.position.set(x,.48,0);g.add(track)}box(g,yellow,-.2,1.25,0,1.3,.8,1.15);box(g,glass,-.2,1.42,.59,.75,.48,.04);beam(g,yellow,[.5,1.55,0],[1.6,2.55,0],.17);beam(g,yellow,[1.6,2.55,0],[2.8,1.65,0],.13);beam(g,dark,[2.8,1.65,0],[3.15,1.25,0],.11);beam(g,yellow,[3.15,1.25,0],[3.35,.95,0],.13);return g}
+let dark,yellow,concrete,steel,orange;
+function build(){scene=new THREE.Scene();scene.background=new THREE.Color(0x101a22);scene.fog=new THREE.Fog(0x101a22,38,85);camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,150);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;host.appendChild(renderer.domElement);clock=new THREE.Clock();dark=mat(0x303b40,.7,.55);yellow=mat(0xffc928,.4,.35);concrete=mat(0x8b9290,.95);steel=mat(0x687b80,.32,.8);orange=mat(0xf07836,.45,.25);
+scene.add(new THREE.HemisphereLight(0xc9e0ee,0x3a2b1b,1.0));const sun=new THREE.DirectionalLight(0xffd59a,2.25);sun.position.set(-18,30,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);const fill=new THREE.DirectionalLight(0x8bb8d5,.75);fill.position.set(18,12,-18);scene.add(fill);
+const site=new THREE.Group();scene.add(site);const ground=box(site,mat(0x4c5552),0,-.35,0,52,.7,38);const slab=box(site,concrete,0,.02,0,34,.25,24);for(let x=-16;x<=16;x+=2)for(let z=-11;z<=11;z+=2){if(Math.random()<.55)continue;const h=.08+Math.random()*.12;box(site,mat(0x9a9c91),x,.18+h/2,z,.13,h,.13)}
+// unfinished building, columns, floors and scaffold
+for(let floor=0;floor<4;floor++){const y=1+floor*2.55;box(site,concrete,0,y, -5,19,.22,9);for(let x=-9;x<=9;x+=3){for(let z of [-9,-1])box(site,concrete,x,y+1.15,z,.42,2.3,.42)}for(let x=-9;x<9;x+=3)box(site,concrete,x+1.5,y+1.15,-1,.12,2.3,.12)}
+const scaffold=new THREE.Group();for(let z of [-10,-.5])for(let x=-10;x<=10;x+=2){beam(scaffold,steel,[x,.2,z],[x,11,z],.055);for(let y=1;y<11;y+=2.3){beam(scaffold,steel,[x,y,z],[x+2,y,z],.035);if(x<10)beam(scaffold,steel,[x,y,z],[x+2,y+2.3,z],.028)}}site.add(scaffold);
+// site fencing and hazard stripes
+for(let x=-19;x<=19;x+=2){box(site,yellow,x,.85,-13,.12,1.7,.12);box(site,dark,x,.85,-13,.06,1.72,.13)}box(site,orange,0,.25,-13,40,.18,.25);
+// crane, excavator, concrete stacks
+crane=makeCrane();crane.position.set(-12,0,-5);site.add(crane);excavator=makeExcavator();excavator.position.set(9,.2,7);excavator.rotation.y=-.6;site.add(excavator);
+for(let i=0;i<5;i++){const pallet=new THREE.Group();for(let j=0;j<4;j++)box(pallet,mat(0xc5bba4),0,.2+j*.36,0,2.8,.28,.85);pallet.position.set(-13+i*3,.2,9);site.add(pallet)}
+// safety barrels and tiny work lights
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=16*Math.cos(a),z=10*Math.sin(a);cyl(site,orange,x,.48,z,.38,.38,.9);cyl(site,yellow,x,.91,z,.39,.39,.12)}
+// central birthday sign on steel frame
+const sign=box(site,dark,0,9.4,1,9,.12,.22);beam(site,steel,[-4.2,9.3,1],[ -4.2,7.2,1],.07);beam(site,steel,[4.2,9.3,1],[4.2,7.2,1],.07);
+// warm bulbs around sign
+for(let x=-3.5;x<=3.5;x+=1.4){const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0xffd36a}));bulb.position.set(x,10,1);site.add(bulb)}
+// confetti particles
+const colors=[0xffc928,0xf07836,0xeee5cf,0x9ed5cf];for(let i=0;i<180;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.035),new THREE.MeshBasicMaterial({color:colors[i%colors.length]}));m.position.set((Math.random()-.5)*38,Math.random()*18+2,(Math.random()-.5)*28);m.userData={speed:.5+Math.random()*1.3,spin:Math.random()*2};scene.add(m);confetti.push(m)}
+// floating site sign text via canvas texture
+const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.fillStyle='#172027';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#ffc928';ctx.lineWidth=10;ctx.strokeRect(8,8,1008,240);ctx.fillStyle='#ffc928';ctx.font='bold 100px sans-serif';ctx.textAlign='center';ctx.fillText('HAPPY BIRTHDAY',512,115);ctx.fillStyle='#f4efe3';ctx.font='bold 60px sans-serif';ctx.fillText('KANISHKA JIJAJI',512,195);const tex=new THREE.CanvasTexture(c);const banner=new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:tex,transparent:false}));banner.position.set(0,9.4,1.18);site.add(banner);
+site.rotation.y=-.08;}
+function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
+function render(){raf=requestAnimationFrame(render);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;pointer.theta+=0;camera.position.set(pointer.r*Math.sin(pointer.phi)*Math.sin(pointer.theta),pointer.r*Math.cos(pointer.phi)+5,pointer.r*Math.sin(pointer.phi)*Math.cos(pointer.theta));camera.lookAt(0,6,0);if(crane){hook.position.y=15+Math.sin(t*.8)*.55;hook.position.x=8.8+Math.sin(t*.35)*.65}if(excavator)excavator.rotation.y=-.6+Math.sin(t*.45)*.08;for(const p of confetti){p.position.y-=p.userData.speed*dt;if(p.position.y<.2)p.position.y=20+Math.random()*8;p.rotation.x+=dt*p.userData.spin;p.rotation.y+=dt*p.userData.spin*.7}renderer.render(scene,camera)}
+function init(){try{build();resize();window.addEventListener('resize',resize);renderer.domElement.addEventListener('pointerdown',e=>{pointer.down=true;pointer.x=e.clientX;pointer.y=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!pointer.down)return;pointer.theta-=(e.clientX-pointer.x)*.006;pointer.phi=Math.max(.55,Math.min(1.35,pointer.phi+(e.clientY-pointer.y)*.004));pointer.x=e.clientX;pointer.y=e.clientY});renderer.domElement.addEventListener('pointerup',()=>pointer.down=false);renderer.domElement.addEventListener('wheel',e=>{pointer.r=Math.max(23,Math.min(46,pointer.r+e.deltaY*.025))},{passive:true});render()}catch(e){console.error(e);host.innerHTML='<div style="color:white;padding:2rem">3D scene could not start on this device. The birthday message is still available below.</div>'}}
+function celebrate(){const el=document.getElementById('overlay');el.classList.add('show');playChime();for(let i=0;i<confetti.length;i++){confetti[i].position.y=10+Math.random()*14;confetti[i].position.x=(Math.random()-.5)*35}}
+function playChime(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+i*.13+.025);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.13+.35);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.13);o.stop(audioCtx.currentTime+i*.13+.38)})}catch(e){}}
+document.getElementById('reveal').addEventListener('click',celebrate);document.getElementById('close').addEventListener('click',()=>document.getElementById('overlay').classList.remove('show'));document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')e.currentTarget.classList.remove('show')});document.getElementById('sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫  Site sounds enabled':'♫  Enable site sounds';if(soundOn)playChime()});init();})();
+</script></body></html>
