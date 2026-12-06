@@ -101,6 +101,13 @@
                ========================================================================= */
             let container, renderer, scene, camera, clock;
             let renderTarget, postScene, postCamera, postMaterial;
+            let animationFrameId = null;
+            let lastFrameTimestamp = 0;
+            const isMobileDevice = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+            const performanceProfile = isMobileDevice
+                ? { pixelRatio: 1.05, postScale: 0.82, shadowSize: 1024, fps: 30, antialias: false }
+                : { pixelRatio: 1.5, postScale: 1.0, shadowSize: 2048, fps: 60, antialias: true };
+            const frameInterval = 1000 / performanceProfile.fps;
             let animatedVehicles = [];
 
             // Curated museum macro hero viewpoint (elevated ~27 deg, facing exposed inner vaults & towering north wall)
@@ -2095,8 +2102,8 @@
                 const keyLight = new THREE.DirectionalLight(0xffe7c4, 1.55);
                 keyLight.position.set(18, 34, 16);
                 keyLight.castShadow = true;
-                keyLight.shadow.mapSize.width = 2048;
-                keyLight.shadow.mapSize.height = 2048;
+                keyLight.shadow.mapSize.width = performanceProfile.shadowSize;
+                keyLight.shadow.mapSize.height = performanceProfile.shadowSize;
                 keyLight.shadow.camera.near = 8;
                 keyLight.shadow.camera.far = 75;
                 const d = 25;
@@ -2136,10 +2143,11 @@
                ========================================================================= */
 
             function setupPostProcessing(width, height) {
-                const pr = Math.min(window.devicePixelRatio || 1, 2);
+                const pr = Math.min(window.devicePixelRatio || 1, performanceProfile.pixelRatio)
+                    * performanceProfile.postScale;
                 renderTarget = new THREE.WebGLRenderTarget(
-                    Math.floor(width * pr),
-                    Math.floor(height * pr),
+                    Math.max(1, Math.floor(width * pr)),
+                    Math.max(1, Math.floor(height * pr)),
                     {
                         minFilter: THREE.LinearFilter,
                         magFilter: THREE.LinearFilter,
@@ -2385,11 +2393,11 @@
                 camera = new THREE.PerspectiveCamera(31, w / h, 0.5, 180);
 
                 renderer = new THREE.WebGLRenderer({
-                    antialias: true,
+                    antialias: performanceProfile.antialias,
                     powerPreference: 'high-performance'
                 });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, performanceProfile.pixelRatio));
                 renderer.setSize(w, h);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 renderer.shadowMap.enabled = true;
                 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
                 renderer.outputEncoding = THREE.sRGBEncoding;
@@ -2535,20 +2543,28 @@
                 if (!container || !camera || !renderer) return;
                 const w = container.clientWidth;
                 const h = container.clientHeight;
-                const pr = Math.min(window.devicePixelRatio || 1, 2);
+                const pr = Math.min(window.devicePixelRatio || 1, performanceProfile.pixelRatio)
+                    * performanceProfile.postScale;
 
                 camera.aspect = w / h;
                 camera.updateProjectionMatrix();
                 renderer.setSize(w, h);
 
                 if (renderTarget && postMaterial) {
-                    renderTarget.setSize(Math.floor(w * pr), Math.floor(h * pr));
-                    postMaterial.uniforms.uResolution.value.set(w * pr, h * pr);
+                    const targetWidth = Math.max(1, Math.floor(w * pr));
+                    const targetHeight = Math.max(1, Math.floor(h * pr));
+                    renderTarget.setSize(targetWidth, targetHeight);
+                    postMaterial.uniforms.uResolution.value.set(targetWidth, targetHeight);
                 }
             }
 
-            function animate() {
-                requestAnimationFrame(animate);
+            function animate(timestamp) {
+                animationFrameId = requestAnimationFrame(animate);
+                if (document.hidden) return;
+
+                // Cap render work on phones; keep the original animation and camera motion.
+                if (timestamp - lastFrameTimestamp < frameInterval) return;
+                lastFrameTimestamp = timestamp;
 
                 const dt = Math.min(clock.getDelta(), 0.05);
 
@@ -2600,7 +2616,17 @@
             window.onload = function () {
                 try {
                     init();
-                    animate();
+                    animationFrameId = requestAnimationFrame(animate);
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.hidden) {
+                            if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+                            animationFrameId = null;
+                        } else if (animationFrameId === null) {
+                            clock.getDelta(); // discard the hidden-tab time gap
+                            lastFrameTimestamp = 0;
+                            animationFrameId = requestAnimationFrame(animate);
+                        }
+                    });
                 } catch (err) {
                     console.error('Diorama initialization failed:', err);
                 }
