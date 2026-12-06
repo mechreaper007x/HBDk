@@ -1,57 +1,2624 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101820"><meta name="description" content="A construction-site birthday surprise for Kanishka.">
-<title>Project KANISHKA — Birthday Build</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
-:root{--ink:#111b22;--paper:#f4efe3;--yellow:#ffc928;--orange:#f07836;--muted:#aeb9bb;--line:rgba(255,255,255,.14)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--ink);color:var(--paper);font-family:Manrope,system-ui,sans-serif}body{overflow-x:hidden}#scene{position:fixed;inset:0;z-index:0}#scene canvas{display:block;width:100%;height:100%}.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;padding:clamp(18px,4vw,48px);pointer-events:none}.topbar,.hero,.bottom{pointer-events:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#d7dedb}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:29px;height:29px;border:1px solid var(--yellow);display:grid;place-items:center;color:var(--yellow);font-size:16px}.status{display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#8fd29a;box-shadow:0 0 12px #8fd29a}.hero{width:min(720px,100%);margin:auto 0; padding:clamp(36px,8vh,90px) 0 70px}.eyebrow{font:11px 'DM Mono',monospace;color:var(--yellow);letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:34px;height:1px;background:var(--yellow)}h1{font:700 clamp(58px,11vw,140px)/.88 Oswald,sans-serif;letter-spacing:-.045em;text-transform:uppercase;margin:22px 0 18px;text-shadow:0 10px 50px #0008}.h1-outline{color:transparent;-webkit-text-stroke:1.5px var(--paper)}.sub{max-width:440px;color:#c2ccca;font-size:clamp(14px,1.6vw,17px);line-height:1.8;margin:0 0 28px}.cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.btn{border:0;padding:15px 21px;background:var(--yellow);color:#172027;font:700 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s;box-shadow:5px 5px 0 #a56b12}.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #a56b12}.btn.secondary{background:transparent;color:var(--paper);border:1px solid #788588;box-shadow:none}.btn.secondary:hover{border-color:var(--yellow);color:var(--yellow)}.bottom{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:auto;font:10px 'DM Mono',monospace;letter-spacing:.12em;color:#aab6b5;text-transform:uppercase}.specs{display:flex;gap:24px;flex-wrap:wrap}.spec b{display:block;color:var(--paper);font-size:13px;margin-top:6px;letter-spacing:.03em}.scrollhint{text-align:right}.scrollhint span{display:block;color:var(--yellow);font-size:18px;margin-top:4px}.overlay{position:fixed;inset:0;z-index:5;background:#0b1218eF;display:none;align-items:center;justify-content:center;padding:22px}.overlay.show{display:flex}.letter{position:relative;width:min(620px,100%);padding:clamp(28px,6vw,58px);background:var(--paper);color:#172027;box-shadow:14px 14px 0 var(--yellow);transform:translateY(18px);opacity:0;transition:.45s}.overlay.show .letter{transform:none;opacity:1}.letter-tag{font:11px 'DM Mono',monospace;letter-spacing:.18em;color:#b36d1a;text-transform:uppercase}.letter h2{font:700 clamp(40px,8vw,76px)/.95 Oswald,sans-serif;text-transform:uppercase;margin:18px 0}.letter p{font-size:15px;line-height:1.9;color:#48545a}.signature{font:600 14px 'DM Mono',monospace;margin-top:28px}.close{position:absolute;right:18px;top:16px;background:none;border:0;font-size:25px;cursor:pointer;color:#172027}.ribbon{display:inline-block;background:var(--yellow);padding:7px 10px;font:11px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}.mobile-tip{display:none}
-@media(max-width:650px){main{padding:20px}.topbar{font-size:9px}.topbar .status{font-size:0}.hero{padding:42vh 0 60px}h1{font-size:clamp(58px,17vw,96px)}.sub{max-width:330px;font-size:14px}.bottom{align-items:start;flex-direction:column}.scrollhint{display:none}.specs{gap:18px}.mobile-tip{display:block;font:9px 'DM Mono',monospace;color:#9eaaa9;margin-top:18px;letter-spacing:.08em}.btn{padding:14px 16px}}
-</style></head>
-<body><div id="scene" aria-label="Interactive miniature construction site"></div><div class="grain"></div>
-<main><header class="topbar"><div class="brand"><div class="brand-mark">K</div><span>BuildCo · Special Projects Division</span></div><div class="status"><i class="dot"></i> Site status: celebration ready</div></header>
-<section class="hero"><div class="eyebrow">Project no. 07 · commissioned with love</div><h1>HAPPY<br><span class="h1-outline">BIRTHDAY</span></h1><p class="sub">Today, the whole site is on hold for one very important milestone. The crew has clocked in, the lights are on, and this build has only one name on the blueprint.</p><div class="cta-row"><button class="btn" id="reveal">▶ &nbsp; Open the birthday brief</button><button class="btn secondary" id="sound">♫ &nbsp; Enable site sounds</button></div><div class="mobile-tip">DRAG TO ROTATE THE SITE · PINCH TO ZOOM</div></section>
-<footer class="bottom"><div class="specs"><div class="spec">Project owner<b>Kanishka</b></div><div class="spec">Project type<b>One-of-one human</b></div><div class="spec">Completion date<b>Today. Obviously.</b></div></div><div class="scrollhint">A little site inspection never hurt<span>↓</span></div></footer></main>
-<div class="overlay" id="overlay"><article class="letter"><button class="close" id="close" aria-label="Close">×</button><div class="letter-tag">Official birthday completion certificate</div><h2>Site cleared.<br>Legend status: <span style="color:#d18b00">confirmed.</span></h2><p>Dear Kanishka Jijaji,</p><p>Another year added to the blueprint, another level unlocked. Wishing you a year filled with strong foundations, bigger dreams, good health, peaceful days, and success that keeps rising higher than any crane on this site.</p><p>May every plan find its footing, every challenge become a stepping stone, and every day bring a reason to celebrate. Keep building a life you love.</p><div class="ribbon">No delays · Only good things ahead</div><div class="signature">With love & best wishes,<br>Your family ❤️</div></article></div>
-<script>
-(()=>{'use strict';const host=document.getElementById('scene');let scene,camera,renderer,clock,crane,hook,excavator,confetti=[],raf;let pointer={down:false,x:0,y:0,theta:-.62,phi:1.05,r:32};let soundOn=false,audioCtx=null;
-const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function box(g,m,x,y,z,sx,sy,sz){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
-function cyl(g,m,x,y,z,rt,rb,h,n=12){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}
-function beam(g,m,a,b,r=.055){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),m);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;g.add(o);return o}
-function makeCrane(){const g=new THREE.Group(),yellow=mat(0xffc928,.38,.45),dark=mat(0x303b40,.55,.65),cable=mat(0x171e22,.6,.5);box(g,yellow,0,10,0,.62,1.1,.62);box(g,dark,0,9.3,0,1.1,.22,1.1);beam(g,yellow,[0,10.4,0],[0,23,0],.23);for(let y=11;y<23;y+=1.25){beam(g,dark,[-.28,y,0],[.28,y+1.25,0],.045);beam(g,dark,[.28,y,0],[-.28,y+1.25,0],.045)}beam(g,yellow,[0,22.5,0],[11,22.5,0],.2);beam(g,yellow,[0,22.5,0],[-7,22.5,0],.18);beam(g,dark,[0,10.8,0],[11,22.5,0],.07);beam(g,dark,[0,10.8,0],[-7,22.5,0],.07);for(let x=-6.5;x<11;x+=1.1)beam(g,dark,[x,22.5,0],[x+.6,21.8,0],.025);beam(g,cable,[8.8,22.4,0],[8.8,15,0],.035);const hookGroup=new THREE.Group();hookGroup.position.set(8.8,15,0);cyl(hookGroup,dark,0,-.28,0,.13,.13,.45);beam(hookGroup,yellow,[0,-.5,0],[.23,-.85,0],.055);g.add(hookGroup);hook=hookGroup;return g}
-function makeExcavator(){const g=new THREE.Group(),yellow=mat(0xf4b91c,.42,.3),glass=mat(0x243b45,.22,.4),rubber=mat(0x202629,.95);box(g,rubber,0,.55,0,3.4,.55,1.1);for(let x of [-1.15,1.15]){const track=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.2,16),rubber);track.rotation.z=Math.PI/2;track.position.set(x,.48,0);g.add(track)}box(g,yellow,-.2,1.25,0,1.3,.8,1.15);box(g,glass,-.2,1.42,.59,.75,.48,.04);beam(g,yellow,[.5,1.55,0],[1.6,2.55,0],.17);beam(g,yellow,[1.6,2.55,0],[2.8,1.65,0],.13);beam(g,dark,[2.8,1.65,0],[3.15,1.25,0],.11);beam(g,yellow,[3.15,1.25,0],[3.35,.95,0],.13);return g}
-let dark,yellow,concrete,steel,orange;
-function build(){scene=new THREE.Scene();scene.background=new THREE.Color(0x101a22);scene.fog=new THREE.Fog(0x101a22,38,85);camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,150);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;host.appendChild(renderer.domElement);clock=new THREE.Clock();dark=mat(0x303b40,.7,.55);yellow=mat(0xffc928,.4,.35);concrete=mat(0x8b9290,.95);steel=mat(0x687b80,.32,.8);orange=mat(0xf07836,.45,.25);
-scene.add(new THREE.HemisphereLight(0xc9e0ee,0x3a2b1b,1.0));const sun=new THREE.DirectionalLight(0xffd59a,2.25);sun.position.set(-18,30,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);const fill=new THREE.DirectionalLight(0x8bb8d5,.75);fill.position.set(18,12,-18);scene.add(fill);
-const site=new THREE.Group();scene.add(site);const ground=box(site,mat(0x4c5552),0,-.35,0,52,.7,38);const slab=box(site,concrete,0,.02,0,34,.25,24);for(let x=-16;x<=16;x+=2)for(let z=-11;z<=11;z+=2){if(Math.random()<.55)continue;const h=.08+Math.random()*.12;box(site,mat(0x9a9c91),x,.18+h/2,z,.13,h,.13)}
-// unfinished building, columns, floors and scaffold
-for(let floor=0;floor<4;floor++){const y=1+floor*2.55;box(site,concrete,0,y, -5,19,.22,9);for(let x=-9;x<=9;x+=3){for(let z of [-9,-1])box(site,concrete,x,y+1.15,z,.42,2.3,.42)}for(let x=-9;x<9;x+=3)box(site,concrete,x+1.5,y+1.15,-1,.12,2.3,.12)}
-const scaffold=new THREE.Group();for(let z of [-10,-.5])for(let x=-10;x<=10;x+=2){beam(scaffold,steel,[x,.2,z],[x,11,z],.055);for(let y=1;y<11;y+=2.3){beam(scaffold,steel,[x,y,z],[x+2,y,z],.035);if(x<10)beam(scaffold,steel,[x,y,z],[x+2,y+2.3,z],.028)}}site.add(scaffold);
-// site fencing and hazard stripes
-for(let x=-19;x<=19;x+=2){box(site,yellow,x,.85,-13,.12,1.7,.12);box(site,dark,x,.85,-13,.06,1.72,.13)}box(site,orange,0,.25,-13,40,.18,.25);
-// crane, excavator, concrete stacks
-crane=makeCrane();crane.position.set(-12,0,-5);site.add(crane);excavator=makeExcavator();excavator.position.set(9,.2,7);excavator.rotation.y=-.6;site.add(excavator);
-for(let i=0;i<5;i++){const pallet=new THREE.Group();for(let j=0;j<4;j++)box(pallet,mat(0xc5bba4),0,.2+j*.36,0,2.8,.28,.85);pallet.position.set(-13+i*3,.2,9);site.add(pallet)}
-// safety barrels and tiny work lights
-for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=16*Math.cos(a),z=10*Math.sin(a);cyl(site,orange,x,.48,z,.38,.38,.9);cyl(site,yellow,x,.91,z,.39,.39,.12)}
-// central birthday sign on steel frame
-const sign=box(site,dark,0,9.4,1,9,.12,.22);beam(site,steel,[-4.2,9.3,1],[ -4.2,7.2,1],.07);beam(site,steel,[4.2,9.3,1],[4.2,7.2,1],.07);
-// warm bulbs around sign
-for(let x=-3.5;x<=3.5;x+=1.4){const bulb=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0xffd36a}));bulb.position.set(x,10,1);site.add(bulb)}
-// confetti particles
-const colors=[0xffc928,0xf07836,0xeee5cf,0x9ed5cf];for(let i=0;i<180;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.035),new THREE.MeshBasicMaterial({color:colors[i%colors.length]}));m.position.set((Math.random()-.5)*38,Math.random()*18+2,(Math.random()-.5)*28);m.userData={speed:.5+Math.random()*1.3,spin:Math.random()*2};scene.add(m);confetti.push(m)}
-// floating site sign text via canvas texture
-const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.fillStyle='#172027';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#ffc928';ctx.lineWidth=10;ctx.strokeRect(8,8,1008,240);ctx.fillStyle='#ffc928';ctx.font='bold 100px sans-serif';ctx.textAlign='center';ctx.fillText('HAPPY BIRTHDAY',512,115);ctx.fillStyle='#f4efe3';ctx.font='bold 60px sans-serif';ctx.fillText('KANISHKA JIJAJI',512,195);const tex=new THREE.CanvasTexture(c);const banner=new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:tex,transparent:false}));banner.position.set(0,9.4,1.18);site.add(banner);
-site.rotation.y=-.08;}
-function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
-function render(){raf=requestAnimationFrame(render);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;pointer.theta+=0;camera.position.set(pointer.r*Math.sin(pointer.phi)*Math.sin(pointer.theta),pointer.r*Math.cos(pointer.phi)+5,pointer.r*Math.sin(pointer.phi)*Math.cos(pointer.theta));camera.lookAt(0,6,0);if(crane){hook.position.y=15+Math.sin(t*.8)*.55;hook.position.x=8.8+Math.sin(t*.35)*.65}if(excavator)excavator.rotation.y=-.6+Math.sin(t*.45)*.08;for(const p of confetti){p.position.y-=p.userData.speed*dt;if(p.position.y<.2)p.position.y=20+Math.random()*8;p.rotation.x+=dt*p.userData.spin;p.rotation.y+=dt*p.userData.spin*.7}renderer.render(scene,camera)}
-function init(){try{build();resize();window.addEventListener('resize',resize);renderer.domElement.addEventListener('pointerdown',e=>{pointer.down=true;pointer.x=e.clientX;pointer.y=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!pointer.down)return;pointer.theta-=(e.clientX-pointer.x)*.006;pointer.phi=Math.max(.55,Math.min(1.35,pointer.phi+(e.clientY-pointer.y)*.004));pointer.x=e.clientX;pointer.y=e.clientY});renderer.domElement.addEventListener('pointerup',()=>pointer.down=false);renderer.domElement.addEventListener('wheel',e=>{pointer.r=Math.max(23,Math.min(46,pointer.r+e.deltaY*.025))},{passive:true});render()}catch(e){console.error(e);host.innerHTML='<div style="color:white;padding:2rem">3D scene could not start on this device. The birthday message is still available below.</div>'}}
-function celebrate(){const el=document.getElementById('overlay');el.classList.add('show');playChime();for(let i=0;i<confetti.length;i++){confetti[i].position.y=10+Math.random()*14;confetti[i].position.x=(Math.random()-.5)*35}}
-function playChime(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+i*.13+.025);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.13+.35);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.13);o.stop(audioCtx.currentTime+i*.13+.38)})}catch(e){}}
-document.getElementById('reveal').addEventListener('click',celebrate);document.getElementById('close').addEventListener('click',()=>document.getElementById('overlay').classList.remove('show'));document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')e.currentTarget.classList.remove('show')});document.getElementById('sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫  Site sounds enabled':'♫  Enable site sounds';if(soundOn)playChime()});init();})();
-</script></body></html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Project Kanishka — A Birthday Masterpiece</title>
+    <style>
+        /* Full-bleed dark museum canvas with zero text overlays */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0e0c0a;
+            touch-action: none;
+        }
+
+        #canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    
+    :root{--site-yellow:#f6c443;--site-paper:#f4eddf}
+    .birthday-ui{position:fixed;inset:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3vw,38px);color:var(--site-paper);font-family:Inter,system-ui,sans-serif;background:linear-gradient(110deg,rgba(12,13,13,.76),rgba(12,13,13,.35) 42%,transparent 76%)}
+    .birthday-ui *{box-sizing:border-box}.site-header,.hero-panel,.site-footer{pointer-events:auto}
+    .site-header{display:flex;justify-content:space-between;align-items:center;gap:18px;font:10px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+    .site-brand{display:flex;align-items:center;gap:11px}.site-stamp{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--site-yellow);color:var(--site-yellow);font:700 17px Georgia,serif;transform:rotate(-4deg)}
+    .site-status{display:flex;align-items:center;gap:9px;color:#e4ddcf}.site-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#a7d6a4;box-shadow:0 0 12px #a7d6a4}
+    .hero-panel{width:min(590px,100%);margin:auto 0;padding:clamp(26px,5vh,54px) 0}
+    .project-kicker{display:flex;align-items:center;gap:10px;color:var(--site-yellow);font:10px/1.5 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}.project-kicker:before{content:"";width:30px;height:1px;background:var(--site-yellow)}
+    .hero-panel h1{margin:19px 0 14px;font:800 clamp(56px,9.4vw,112px)/.84 Impact,"Arial Narrow",sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:var(--site-paper);text-shadow:0 5px 30px #0008}
+    .hero-panel h1 span{color:transparent;-webkit-text-stroke:1.5px var(--site-yellow)}
+    .hero-copy{max-width:420px;margin:0;color:#e0d8ca;font-size:clamp(13px,1.4vw,16px);line-height:1.8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+    .site-btn{appearance:none;border:1px solid var(--site-yellow);padding:13px 17px;background:var(--site-yellow);color:#1b1b18;cursor:pointer;font:800 10px/1.2 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;transition:transform .18s,background .18s,color .18s}
+    .site-btn:hover{transform:translateY(-3px);background:#ffda73}.site-btn.ghost{background:rgba(12,13,13,.35);color:var(--site-paper);border-color:#d7cdbb88}.site-btn.ghost:hover{border-color:var(--site-yellow);color:var(--site-yellow)}
+    .site-footer{display:flex;justify-content:space-between;align-items:end;gap:20px;color:#d0c7b7;font:9px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+    .footer-specs{display:flex;gap:clamp(14px,3vw,32px);flex-wrap:wrap}.footer-spec b{display:block;color:#fff4df;font-size:12px;letter-spacing:.04em;margin-top:5px}
+    .hazard-rule{height:7px;width:100%;margin-top:12px;background:repeating-linear-gradient(-45deg,var(--site-yellow) 0 10px,#242321 10px 20px);opacity:.9}
+    .birthday-modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,11,.82);backdrop-filter:blur(8px);font-family:Inter,system-ui,sans-serif}
+    .birthday-modal.open{display:flex}.birthday-letter{position:relative;width:min(620px,100%);max-height:90svh;overflow:auto;padding:clamp(27px,5vw,52px);color:#211f1a;background:#f4eddf;border:1px solid #d2b66e;box-shadow:10px 10px 0 var(--site-yellow);background-image:linear-gradient(rgba(70,60,40,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(70,60,40,.035) 1px,transparent 1px);background-size:22px 22px}
+    .letter-close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:#29251d;font-size:28px;cursor:pointer}
+    .letter-label{color:#9b6a19;font:10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+    .birthday-letter h2{margin:18px 0 20px;font:800 clamp(39px,7vw,68px)/.92 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:-.025em}
+    .birthday-letter p{color:#4f4b42;font-size:14px;line-height:1.9;margin:12px 0}.letter-sign{margin-top:24px;color:#27231c;font:700 12px/1.8 ui-monospace,monospace}
+    .letter-stamp{display:inline-block;margin-top:20px;padding:8px 10px;border:1px solid #b17b1e;color:#805715;font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}
+    .hide-hero .hero-panel,.hide-hero .site-footer{opacity:0;visibility:hidden;transition:opacity .3s}
+    .reopen-tab{display:none;position:fixed;z-index:12;left:18px;bottom:18px;pointer-events:auto}.hide-hero .reopen-tab{display:block}
+    @media(max-width:650px){.birthday-ui{padding:17px 18px 20px;background:linear-gradient(180deg,rgba(10,11,11,.68),transparent 24%,transparent 52%,rgba(10,11,11,.35))}.site-header{font-size:8px;letter-spacing:.1em}.site-status{font-size:0}.site-status:before{width:8px;height:8px}.hero-panel{margin-top:auto;margin-bottom:18px;padding:0}.hero-panel h1{font-size:clamp(54px,16vw,82px)}.hero-copy{max-width:330px;font-size:13px}.site-footer{align-items:start;flex-direction:column;gap:8px}.footer-specs{gap:15px}.footer-spec{font-size:8px}.footer-spec b{font-size:10px}.site-footer .footer-note{display:none}.hero-actions{margin-top:17px}.site-btn{padding:12px 13px;font-size:9px}}
+    @media(prefers-reduced-motion:reduce){.site-btn,.hero-panel{transition:none!important}}
+
+</style>
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="birthday-ui" id="birthdayUI">
+      <header class="site-header"><div class="site-brand"><div class="site-stamp">K</div><span>Project Kanishka · Family Works</span></div><div class="site-status">Blueprint approved · Celebration in progress</div></header>
+      <section class="hero-panel"><div class="project-kicker">A lifetime masterpiece · Special edition</div><h1>HAPPY<br><span>BIRTHDAY</span></h1>
+        <p class="hero-copy">Some things are built with stone. The best things are built with heart, patience, and the people who make life brighter. Today, this whole little world is dedicated to you, Kanishka Jijaji.</p>
+        <div class="hero-actions"><button class="site-btn" id="openLetter">Open your birthday message ↗</button><button class="site-btn ghost" id="exploreScene">Explore the diorama</button></div><div class="hazard-rule"></div></section>
+      <footer class="site-footer"><div class="footer-specs"><div class="footer-spec">Project lead<b>Kanishka Jijaji</b></div><div class="footer-spec">Build status<b>One of one</b></div><div class="footer-spec">Milestone<b>Another great year</b></div></div><div class="footer-note">A little wonder, built to celebrate you.</div></footer>
+    </div>
+    <button class="site-btn reopen-tab" id="reopenHero">Birthday details</button>
+    <div class="birthday-modal" id="birthdayModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><article class="birthday-letter">
+      <button class="letter-close" id="closeLetter" aria-label="Close birthday message">×</button><div class="letter-label">Family Works · Completion certificate / 07 December</div>
+      <h2 id="letterTitle">Built different.<br>Celebrated always.</h2><p>Dear Kanishka Jijaji,</p>
+      <p>Wishing you a very happy birthday! May the year ahead bring you good health, peace of mind, countless reasons to smile, and success in everything you set your heart on.</p>
+      <p>Like every great masterpiece, a beautiful life is built one day at a time — with strong foundations, patience, courage, and the people who matter. May your next chapter be bigger, brighter, and full of moments worth remembering.</p>
+      <p>Keep being the wonderful person you are. Today is your day, and you deserve all the happiness coming your way.</p><div class="letter-stamp">Approved · No limits on good wishes</div><div class="letter-sign">With love and warm wishes,<br>Your family ❤️</div>
+    </article></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================================
+               GLOBAL ENGINE STATE & DETERMINISTIC PRNG
+               ========================================================================= */
+            let container, renderer, scene, camera, clock;
+            let renderTarget, postScene, postCamera, postMaterial;
+            let animatedVehicles = [];
+
+            // Curated museum macro hero viewpoint (elevated ~27 deg, facing exposed inner vaults & towering north wall)
+            const orbit = {
+                theta: -0.58,
+                phi: 1.07,
+                radius: 42.5,
+                targetTheta: -0.58,
+                targetPhi: 1.07,
+                targetRadius: 42.5,
+                lookAt: new THREE.Vector3(0.0, 1.55, 0.2),
+                isDragging: false,
+                lastX: 0,
+                lastY: 0,
+                pinchDist: 0,
+                autoRotate: true,
+                idleTime: 0
+            };
+
+            // Deterministic Mulberry32 PRNG for reproducible museum craftsmanship
+            let rngState = 1847291;
+            function rand() {
+                rngState |= 0;
+                rngState = (rngState + 0x6D2B79F5) | 0;
+                let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            }
+            function randRange(a, b) {
+                return a + rand() * (b - a);
+            }
+            function pick(arr) {
+                return arr[Math.floor(rand() * arr.length)];
+            }
+
+            /* =========================================================================
+               PROCEDURAL HIGH-DETAIL MINIATURE TEXTURES (ZERO EXTERNAL ASSETS)
+               ========================================================================= */
+
+            /**
+             * Weathered Roman Travertine Stone (Ashlar courses, pitting, rainwater streaks, soot patina).
+             */
+            function createTravertineSet() {
+                const size = 512;
+                const cCanvas = document.createElement('canvas');
+                cCanvas.width = cCanvas.height = size;
+                const ctx = cCanvas.getContext('2d');
+
+                const bCanvas = document.createElement('canvas');
+                bCanvas.width = bCanvas.height = size;
+                const bCtx = bCanvas.getContext('2d');
+
+                ctx.fillStyle = '#cfbe9f';
+                ctx.fillRect(0, 0, size, size);
+                bCtx.fillStyle = '#808080';
+                bCtx.fillRect(0, 0, size, size);
+
+                // Irregular ashlar masonry blocks
+                const rows = 20;
+                const rowH = size / rows;
+                for (let r = 0; r < rows; r++) {
+                    const y = r * rowH;
+                    const cols = 7 + (r % 3);
+                    const colW = size / cols;
+                    const off = ((r * 37) % 100) / 100 * colW;
+
+                    for (let c = -1; c <= cols; c++) {
+                        const x = c * colW + off;
+                        const d = Math.floor(randRange(-26, 18));
+                        const warm = Math.floor(randRange(-6, 10));
+                        const rv = Math.min(255, Math.max(0, 206 + d + warm));
+                        const gv = Math.min(255, Math.max(0, 188 + d + Math.floor(warm * 0.5)));
+                        const bv = Math.min(255, Math.max(0, 158 + d));
+
+                        ctx.fillStyle = `rgb(${rv},${gv},${bv})`;
+                        ctx.fillRect(x + 1, y + 1, colW - 2, rowH - 2);
+
+                        // Subtle horizontal stone bedding grain
+                        ctx.fillStyle = `rgba(90, 74, 52, ${randRange(0.03, 0.12)})`;
+                        ctx.fillRect(x + 1, y + rowH * randRange(0.1, 0.7), colW - 2, randRange(1, 3));
+
+                        // Occasional darker weathered / soot-stained travertine block
+                        if (rand() < 0.24) {
+                            ctx.fillStyle = `rgba(58, 48, 38, ${randRange(0.08, 0.22)})`;
+                            ctx.fillRect(x + 1, y + 1, colW - 2, rowH - 2);
+                        }
+
+                        // Deep recessed mortar seams in bump map
+                        bCtx.fillStyle = `rgb(${135 + d},${135 + d},${135 + d})`;
+                        bCtx.fillRect(x + 1.5, y + 1.5, colW - 3, rowH - 3);
+                        bCtx.strokeStyle = '#2c2c2c';
+                        bCtx.lineWidth = 2;
+                        bCtx.strokeRect(x, y, colW, rowH);
+                    }
+                }
+
+                // Vertical rainwater mineral staining
+                for (let i = 0; i < 42; i++) {
+                    const sx = rand() * size;
+                    const sw = randRange(3, 14);
+                    const sy = rand() * size * 0.4;
+                    const sh = randRange(80, 260);
+                    const grad = ctx.createLinearGradient(0, sy, 0, sy + sh);
+                    grad.addColorStop(0, 'rgba(54, 44, 34, 0.20)');
+                    grad.addColorStop(0.5, 'rgba(62, 52, 40, 0.09)');
+                    grad.addColorStop(1, 'rgba(62, 52, 40, 0.0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(sx, sy, sw, sh);
+                }
+
+                // Fine travertine pores & plaster model micro-grain
+                for (let i = 0; i < 11000; i++) {
+                    const px = rand() * size;
+                    const py = rand() * size;
+                    const ps = randRange(0.8, 2.3);
+                    const dark = rand() > 0.42;
+                    ctx.fillStyle = dark ? 'rgba(65,52,38,0.16)' : 'rgba(246,238,220,0.14)';
+                    ctx.fillRect(px, py, ps, ps);
+                    bCtx.fillStyle = dark ? 'rgba(30,30,30,0.32)' : 'rgba(220,220,220,0.18)';
+                    bCtx.fillRect(px, py, ps, ps);
+                }
+
+                const map = new THREE.CanvasTexture(cCanvas);
+                map.wrapS = map.wrapT = THREE.RepeatWrapping;
+                map.encoding = THREE.sRGBEncoding;
+                map.anisotropy = 8;
+
+                const bumpMap = new THREE.CanvasTexture(bCanvas);
+                bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+                bumpMap.anisotropy = 8;
+
+                return { map, bumpMap };
+            }
+
+            /**
+             * Exposed Ancient Roman Brick (Opus Latericium) with lime mortar & aged patina.
+             */
+            function createRomanBrickSet() {
+                const size = 256;
+                const cCanvas = document.createElement('canvas');
+                cCanvas.width = cCanvas.height = size;
+                const ctx = cCanvas.getContext('2d');
+
+                const bCanvas = document.createElement('canvas');
+                bCanvas.width = bCanvas.height = size;
+                const bCtx = bCanvas.getContext('2d');
+
+                ctx.fillStyle = '#a38971';
+                ctx.fillRect(0, 0, size, size);
+                bCtx.fillStyle = '#404040';
+                bCtx.fillRect(0, 0, size, size);
+
+                const rows = 32;
+                const rowH = size / rows;
+                for (let r = 0; r < rows; r++) {
+                    const y = r * rowH;
+                    const cols = 8;
+                    const colW = size / cols;
+                    const off = (r % 2) * (colW * 0.5);
+                    for (let c = -1; c <= cols; c++) {
+                        const x = c * colW + off;
+                        const d = Math.floor(randRange(-28, 22));
+                        ctx.fillStyle = `rgb(${164 + d}, ${106 + Math.floor(d * 0.72)}, ${74 + Math.floor(d * 0.52)})`;
+                        ctx.fillRect(x + 1, y + 1, colW - 2, rowH - 1.8);
+                        bCtx.fillStyle = `rgb(${165 + d},${165 + d},${165 + d})`;
+                        bCtx.fillRect(x + 1, y + 1, colW - 2, rowH - 1.8);
+                    }
+                }
+
+                // Lime dust & ancient weathering patches
+                for (let i = 0; i < 3600; i++) {
+                    ctx.fillStyle = rand() > 0.5 ? 'rgba(48,34,24,0.16)' : 'rgba(218,200,174,0.16)';
+                    ctx.fillRect(rand() * size, rand() * size, randRange(1, 2.5), randRange(1, 2.5));
+                }
+
+                const map = new THREE.CanvasTexture(cCanvas);
+                map.wrapS = map.wrapT = THREE.RepeatWrapping;
+                map.encoding = THREE.sRGBEncoding;
+                map.anisotropy = 8;
+
+                const bumpMap = new THREE.CanvasTexture(bCanvas);
+                bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+                return { map, bumpMap };
+            }
+
+            /**
+             * Authentic Roman Sampietrini (Fan-Patterned Basalt Cobblestones).
+             */
+            function createSampietriniSet() {
+                const size = 512;
+                const cCanvas = document.createElement('canvas');
+                cCanvas.width = cCanvas.height = size;
+                const ctx = cCanvas.getContext('2d');
+
+                const bCanvas = document.createElement('canvas');
+                bCanvas.width = bCanvas.height = size;
+                const bCtx = bCanvas.getContext('2d');
+
+                ctx.fillStyle = '#5c5852';
+                ctx.fillRect(0, 0, size, size);
+                bCtx.fillStyle = '#252525';
+                bCtx.fillRect(0, 0, size, size);
+
+                // Draw interlocking Roman fan arches
+                const fanCols = 8;
+                const fanRows = 8;
+                const fw = size / fanCols;
+                const fh = size / fanRows;
+
+                for (let fy = -1; fy <= fanRows + 1; fy++) {
+                    for (let fx = -1; fx <= fanCols + 1; fx++) {
+                        const cx = fx * fw + ((fy % 2) * fw * 0.5);
+                        const cy = fy * fh;
+
+                        for (let ring = 1; ring <= 4; ring++) {
+                            const rad = ring * (fw * 0.165);
+                            const stones = ring * 4 + 2;
+                            for (let s = 0; s <= stones; s++) {
+                                const ang = Math.PI + (s / stones) * Math.PI;
+                                const sx = cx + Math.cos(ang) * rad;
+                                const sy = cy + Math.sin(ang) * rad;
+                                const v = Math.floor(randRange(112, 162));
+                                const warm = Math.floor(randRange(-5, 9));
+
+                                ctx.save();
+                                ctx.translate(sx, sy);
+                                ctx.rotate(ang + Math.PI * 0.5);
+                                ctx.fillStyle = `rgb(${v + warm}, ${v + Math.floor(warm * 0.5)}, ${v - 3})`;
+                                ctx.fillRect(-4.2, -3.5, 8.4, 7.0);
+                                ctx.restore();
+
+                                bCtx.save();
+                                bCtx.translate(sx, sy);
+                                bCtx.rotate(ang + Math.PI * 0.5);
+                                const bv = Math.floor(randRange(165, 240));
+                                bCtx.fillStyle = `rgb(${bv},${bv},${bv})`;
+                                bCtx.fillRect(-3.8, -3.1, 7.6, 6.2);
+                                bCtx.restore();
+                            }
+                        }
+                    }
+                }
+
+                // Subtle dusty urban wear
+                for (let i = 0; i < 4500; i++) {
+                    ctx.fillStyle = rand() > 0.5 ? 'rgba(210,198,178,0.09)' : 'rgba(35,32,28,0.12)';
+                    ctx.fillRect(rand() * size, rand() * size, 2, 2);
+                }
+
+                const map = new THREE.CanvasTexture(cCanvas);
+                map.wrapS = map.wrapT = THREE.RepeatWrapping;
+                map.repeat.set(9, 9);
+                map.encoding = THREE.sRGBEncoding;
+                map.anisotropy = 8;
+
+                const bumpMap = new THREE.CanvasTexture(bCanvas);
+                bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+                bumpMap.repeat.set(9, 9);
+                bumpMap.anisotropy = 8;
+
+                return { map, bumpMap };
+            }
+
+            /**
+             * Weathered Mediterranean Terracotta Barrel Roof Tiles.
+             */
+            function createRoofTileSet() {
+                const size = 256;
+                const cCanvas = document.createElement('canvas');
+                cCanvas.width = cCanvas.height = size;
+                const ctx = cCanvas.getContext('2d');
+
+                const bCanvas = document.createElement('canvas');
+                bCanvas.width = bCanvas.height = size;
+                const bCtx = bCanvas.getContext('2d');
+
+                ctx.fillStyle = '#9c563a';
+                ctx.fillRect(0, 0, size, size);
+                bCtx.fillStyle = '#505050';
+                bCtx.fillRect(0, 0, size, size);
+
+                const cols = 22;
+                const rows = 14;
+                const cw = size / cols;
+                const rh = size / rows;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const d = Math.floor(randRange(-30, 26));
+                        const x = c * cw;
+                        const y = r * rh;
+                        const g = ctx.createLinearGradient(x, y, x + cw, y);
+                        g.addColorStop(0, `rgb(${120 + d}, ${66 + Math.floor(d * 0.5)}, ${44 + Math.floor(d * 0.35)})`);
+                        g.addColorStop(0.45, `rgb(${182 + d}, ${106 + Math.floor(d * 0.6)}, ${72 + Math.floor(d * 0.45)})`);
+                        g.addColorStop(1, `rgb(${110 + d}, ${58 + Math.floor(d * 0.5)}, ${38 + Math.floor(d * 0.35)})`);
+                        ctx.fillStyle = g;
+                        ctx.fillRect(x, y, cw, rh - 1.5);
+
+                        // Tile lip shadow
+                        ctx.fillStyle = 'rgba(32, 16, 10, 0.38)';
+                        ctx.fillRect(x, y + rh - 2.2, cw, 2.2);
+
+                        // Occasional moss/patina speck
+                        if (rand() < 0.08) {
+                            ctx.fillStyle = 'rgba(85, 92, 58, 0.35)';
+                            ctx.fillRect(x + 2, y + 2, cw - 4, rh * 0.5);
+                        }
+
+                        // Barrel rib bump
+                        const bg = bCtx.createLinearGradient(x, y, x + cw, y);
+                        bg.addColorStop(0, '#353535');
+                        bg.addColorStop(0.5, '#e8e8e8');
+                        bg.addColorStop(1, '#353535');
+                        bCtx.fillStyle = bg;
+                        bCtx.fillRect(x, y, cw, rh - 1.5);
+                    }
+                }
+
+                const map = new THREE.CanvasTexture(cCanvas);
+                map.wrapS = map.wrapT = THREE.RepeatWrapping;
+                map.repeat.set(2.5, 2.5);
+                map.encoding = THREE.sRGBEncoding;
+                map.anisotropy = 8;
+
+                const bumpMap = new THREE.CanvasTexture(bCanvas);
+                bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+                bumpMap.repeat.set(2.5, 2.5);
+
+                return { map, bumpMap };
+            }
+
+            /**
+             * Rich Hand-Rubbed Dark Mahogany / Walnut Wood Grain for Museum Pedestal Rim.
+             */
+            function createWalnutTexture() {
+                const size = 512;
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#361d12';
+                ctx.fillRect(0, 0, size, size);
+
+                for (let y = 0; y < size; y++) {
+                    const wave = Math.sin(y * 0.032) * 12 + Math.sin(y * 0.11) * 5 + Math.cos(y * 0.24) * 2;
+                    const s = Math.floor(wave + randRange(-4, 4));
+                    ctx.fillStyle = `rgb(${Math.max(16, 62 + s)}, ${Math.max(9, 32 + Math.floor(s * 0.55))}, ${Math.max(5, 19 + Math.floor(s * 0.38))})`;
+                    ctx.fillRect(0, y, size, 1.5);
+                }
+
+                // Subtle wood pore striations
+                for (let i = 0; i < 2200; i++) {
+                    ctx.fillStyle = 'rgba(18, 8, 4, 0.28)';
+                    ctx.fillRect(rand() * size, rand() * size, randRange(10, 40), 1);
+                }
+
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+                tex.repeat.set(5, 1);
+                tex.encoding = THREE.sRGBEncoding;
+                tex.anisotropy = 8;
+                return tex;
+            }
+
+            /**
+             * Classic Weathered Roman Stucco Plaster (used on Palazzi walls with real 3D windows added on top).
+             */
+            function createStuccoTexture(hex) {
+                const size = 256;
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = hex;
+                ctx.fillRect(0, 0, size, size);
+
+                // Subtle aged limewash mottling
+                for (let i = 0; i < 160; i++) {
+                    const rx = rand() * size;
+                    const ry = rand() * size;
+                    const rad = randRange(8, 36);
+                    const grad = ctx.createRadialGradient(rx, ry, 0, rx, ry, rad);
+                    grad.addColorStop(0, rand() > 0.5 ? 'rgba(65,45,28,0.08)' : 'rgba(255,246,232,0.07)');
+                    grad.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(rx - rad, ry - rad, rad * 2, rad * 2);
+                }
+
+                // Ground-floor rusticated stone plinth band
+                ctx.fillStyle = 'rgba(135, 124, 108, 0.38)';
+                ctx.fillRect(0, size * 0.74, size, size * 0.26);
+                ctx.fillStyle = 'rgba(42, 34, 26, 0.22)';
+                ctx.fillRect(0, size * 0.92, size, size * 0.08);
+
+                // Fine plaster grit
+                for (let i = 0; i < 2800; i++) {
+                    ctx.fillStyle = rand() > 0.5 ? 'rgba(55,40,26,0.09)' : 'rgba(255,248,236,0.08)';
+                    ctx.fillRect(rand() * size, rand() * size, 2, 2);
+                }
+
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+                tex.encoding = THREE.sRGBEncoding;
+                tex.anisotropy = 4;
+                return tex;
+            }
+
+            /**
+             * Architectural Model Moss/Turf Flocking Texture.
+             */
+            function createFlockedTurfTexture() {
+                const size = 256;
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#5f6942';
+                ctx.fillRect(0, 0, size, size);
+
+                for (let i = 0; i < 9000; i++) {
+                    const x = rand() * size;
+                    const y = rand() * size;
+                    const r = rand();
+                    if (r < 0.32) ctx.fillStyle = 'rgba(62, 76, 38, 0.65)';
+                    else if (r < 0.65) ctx.fillStyle = 'rgba(118, 126, 76, 0.55)';
+                    else if (r < 0.85) ctx.fillStyle = 'rgba(158, 142, 102, 0.45)';
+                    else ctx.fillStyle = 'rgba(42, 54, 28, 0.55)';
+                    ctx.fillRect(x, y, randRange(1, 2.6), randRange(1, 2.6));
+                }
+
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+                tex.repeat.set(3, 3);
+                tex.encoding = THREE.sRGBEncoding;
+                return tex;
+            }
+
+            /**
+             * Soft Museum Wall Spotlight Wash Texture for distant gallery backdrop.
+             */
+            function createGalleryWallTexture() {
+                const w = 1024;
+                const h = 512;
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#14110f';
+                ctx.fillRect(0, 0, w, h);
+
+                // Warm museum track-light cones falling down gallery walls
+                const spots = [0.08, 0.24, 0.42, 0.58, 0.76, 0.92];
+                spots.forEach((sx, idx) => {
+                    const cx = sx * w;
+                    const cy = h * 0.28;
+                    const rad = h * (idx % 2 === 0 ? 0.52 : 0.42);
+                    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy + 50, rad);
+                    grad.addColorStop(0, 'rgba(155, 126, 92, 0.44)');
+                    grad.addColorStop(0.45, 'rgba(92, 74, 54, 0.22)');
+                    grad.addColorStop(1, 'rgba(20, 17, 15, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Soft illuminated exhibition wall graphic/plaque silhouette
+                    if (idx % 2 === 1) {
+                        ctx.fillStyle = 'rgba(218, 206, 188, 0.16)';
+                        ctx.fillRect(cx - 38, h * 0.36, 76, 94);
+                        ctx.fillStyle = 'rgba(255, 240, 215, 0.10)';
+                        ctx.fillRect(cx - 28, h * 0.40, 56, 48);
+                    }
+                });
+
+                // Darker gallery wainscoting / floor baseboard
+                const floorGrad = ctx.createLinearGradient(0, h * 0.68, 0, h);
+                floorGrad.addColorStop(0, 'rgba(14, 12, 10, 0)');
+                floorGrad.addColorStop(1, 'rgba(8, 7, 6, 0.95)');
+                ctx.fillStyle = floorGrad;
+                ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.wrapS = THREE.RepeatWrapping;
+                tex.encoding = THREE.sRGBEncoding;
+                return tex;
+            }
+
+            /* =========================================================================
+               PROCEDURAL MUSEUM STUDIO PBR ENVIRONMENT MAP (PMREM)
+               ========================================================================= */
+
+            function buildMuseumEnvironment() {
+                const envScene = new THREE.Scene();
+                envScene.background = new THREE.Color(0x161310);
+
+                // Warm overhead museum exhibition softbox overhead
+                const topLight = new THREE.Mesh(
+                    new THREE.PlaneGeometry(24, 24),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.25, 1.85), side: THREE.DoubleSide })
+                );
+                topLight.position.set(0, 14, 0);
+                topLight.rotation.x = Math.PI * 0.5;
+                envScene.add(topLight);
+
+                // Warm key gallery spotlight panel
+                const keyPanel = new THREE.Mesh(
+                    new THREE.PlaneGeometry(14, 10),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(2.8, 2.35, 1.8), side: THREE.DoubleSide })
+                );
+                keyPanel.position.set(12, 9, 12);
+                keyPanel.lookAt(0, 0, 0);
+                envScene.add(keyPanel);
+
+                // Soft cool-neutral museum fill panel from opposite side for arch interior legibility
+                const fillPanel = new THREE.Mesh(
+                    new THREE.PlaneGeometry(18, 12),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.92, 1.05), side: THREE.DoubleSide })
+                );
+                fillPanel.position.set(-14, 7, -10);
+                fillPanel.lookAt(0, 0, 0);
+                envScene.add(fillPanel);
+
+                // Warm wood/stone bounce floor
+                const bounceFloor = new THREE.Mesh(
+                    new THREE.PlaneGeometry(40, 40),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(0.42, 0.34, 0.25), side: THREE.DoubleSide })
+                );
+                bounceFloor.position.set(0, -10, 0);
+                bounceFloor.rotation.x = -Math.PI * 0.5;
+                envScene.add(bounceFloor);
+
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                pmrem.compileEquirectangularShader();
+                const envRT = pmrem.fromScene(envScene, 0.045);
+                pmrem.dispose();
+                return envRT.texture;
+            }
+
+            /* =========================================================================
+               3D ARCHITECTURAL GEOMETRY BUILDERS
+               ========================================================================= */
+
+            /**
+             * Extruded 3D Roman Arch Bay with beveled masonry edges.
+             */
+            function createArchGeometry(width, height, depth, archWFrac, springFrac) {
+                const hw = width * 0.5;
+                const r = (width * archWFrac) * 0.5;
+                const sh = height * springFrac;
+
+                const shape = new THREE.Shape();
+                shape.moveTo(-hw, 0);
+                shape.lineTo(-hw, height);
+                shape.lineTo(hw, height);
+                shape.lineTo(hw, 0);
+                shape.lineTo(r, 0);
+                shape.lineTo(r, sh);
+                shape.absarc(0, sh, r, 0, Math.PI, false);
+                shape.lineTo(-r, 0);
+                shape.closePath();
+
+                const geom = new THREE.ExtrudeGeometry(shape, {
+                    depth: depth,
+                    bevelEnabled: true,
+                    bevelThickness: 0.012,
+                    bevelSize: 0.010,
+                    bevelSegments: 1,
+                    curveSegments: 12
+                });
+                geom.translate(0, 0, -depth * 0.5);
+                return geom;
+            }
+
+            /**
+             * Sculpted projecting Archivolt (curved stone ring molding framing each arch).
+             */
+            function createArchivoltGeometry(innerR, outerR, depth) {
+                const shape = new THREE.Shape();
+                shape.absarc(0, 0, outerR, 0, Math.PI, false);
+                shape.lineTo(-innerR, 0);
+                shape.absarc(0, 0, innerR, Math.PI, 0, true);
+                shape.closePath();
+
+                const geom = new THREE.ExtrudeGeometry(shape, {
+                    depth: depth,
+                    bevelEnabled: false,
+                    curveSegments: 12
+                });
+                geom.translate(0, 0, -depth * 0.5);
+                return geom;
+            }
+
+            /**
+             * 4th-Story Attic Bay with optional recessed rectangular window cutout.
+             */
+            function createAtticGeometry(width, height, depth, hasWindow) {
+                const hw = width * 0.5;
+                const shape = new THREE.Shape();
+                shape.moveTo(-hw, 0);
+                shape.lineTo(hw, 0);
+                shape.lineTo(hw, height);
+                shape.lineTo(-hw, height);
+                shape.closePath();
+
+                if (hasWindow) {
+                    const ww = width * 0.28;
+                    const wh = height * 0.30;
+                    const wy = height * 0.30;
+                    const hole = new THREE.Path();
+                    hole.moveTo(-ww * 0.5, wy);
+                    hole.lineTo(ww * 0.5, wy);
+                    hole.lineTo(ww * 0.5, wy + wh);
+                    hole.lineTo(-ww * 0.5, wy + wh);
+                    hole.closePath();
+                    shape.holes.push(hole);
+                }
+
+                const geom = new THREE.ExtrudeGeometry(shape, {
+                    depth: depth,
+                    bevelEnabled: true,
+                    bevelThickness: 0.01,
+                    bevelSize: 0.008,
+                    bevelSegments: 1
+                });
+                geom.translate(0, 0, -depth * 0.5);
+                return geom;
+            }
+
+            /* =========================================================================
+               BUILD MUSEUM GALLERY BACKDROP & CARVED EXHIBITION PEDESTAL
+               ========================================================================= */
+
+            function buildMuseumHallAndPedestal(mats) {
+                const group = new THREE.Group();
+
+                // 1. Distant circular museum exhibition gallery wall with warm spotlight pools
+                const galleryWall = new THREE.Mesh(
+                    new THREE.CylinderGeometry(64, 64, 34, 48, 1, true),
+                    new THREE.MeshBasicMaterial({
+                        map: createGalleryWallTexture(),
+                        side: THREE.BackSide
+                    })
+                );
+                galleryWall.position.y = 10;
+                group.add(galleryWall);
+
+                // Distant blurred illuminated museum display vitrines & architectural silhouettes
+                const vitrineAngles = [-2.55, -1.85, 0.55, 1.35, 2.35];
+                const vitrineGlassMat = new THREE.MeshBasicMaterial({
+                    color: 0xd6c9b2,
+                    transparent: true,
+                    opacity: 0.14
+                });
+                const vitrinePedMat = new THREE.MeshBasicMaterial({ color: 0x161412 });
+                const vitrineGlowMat = new THREE.MeshBasicMaterial({ color: 0x9c886e });
+
+                vitrineAngles.forEach(ang => {
+                    const dist = 54;
+                    const vg = new THREE.Group();
+                    vg.position.set(Math.cos(ang) * dist, -2.5, Math.sin(ang) * dist);
+                    vg.lookAt(0, -2.5, 0);
+
+                    const ped = new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.0, 4.0), vitrinePedMat);
+                    ped.position.y = 2.5;
+                    vg.add(ped);
+
+                    const caseBox = new THREE.Mesh(new THREE.BoxGeometry(8.2, 5.2, 3.8), vitrineGlassMat);
+                    caseBox.position.y = 7.6;
+                    vg.add(caseBox);
+
+                    // Soft illuminated model silhouette inside background vitrine
+                    const innerModel = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.8, 2.2), vitrineGlowMat);
+                    innerModel.position.y = 5.9;
+                    vg.add(innerModel);
+
+                    group.add(vg);
+                });
+
+                // Subtle silhouettes of distant museum visitors (adds unmistakable gallery depth in bokeh)
+                const visitorMat = new THREE.MeshBasicMaterial({ color: 0x0b0a09 });
+                const visitorPos = [
+                    [-32, -36, 1.05], [-28, -38, 0.92], [-24.5, -37, 0.98],
+                    [26, -38, 1.0], [30, -36, 1.08], [33.5, -35, 0.94]
+                ];
+                visitorPos.forEach(vp => {
+                    const vg = new THREE.Group();
+                    const s = vp[2];
+                    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.95 * s, 1.25 * s, 6.2 * s, 10), visitorMat);
+                    body.position.y = 3.1 * s;
+                    vg.add(body);
+                    const head = new THREE.Mesh(new THREE.SphereGeometry(0.85 * s, 10, 10), visitorMat);
+                    head.position.y = 7.2 * s;
+                    vg.add(head);
+                    vg.position.set(vp[0], -2.8, vp[1]);
+                    group.add(vg);
+                });
+
+                // 2. Sculpted Multi-Tiered Carved Mahogany/Walnut Museum Diorama Rim (LatheGeometry)
+                const rimPoints = [
+                    new THREE.Vector2(22.65, 0.16),
+                    new THREE.Vector2(23.15, 0.22),
+                    new THREE.Vector2(23.52, 0.14),
+                    new THREE.Vector2(23.62, -0.05),
+                    new THREE.Vector2(24.05, -0.18),
+                    new THREE.Vector2(24.30, -0.45),
+                    new THREE.Vector2(24.22, -0.68),
+                    new THREE.Vector2(24.65, -0.82),
+                    new THREE.Vector2(24.95, -1.18),
+                    new THREE.Vector2(25.25, -1.65),
+                    new THREE.Vector2(25.25, -1.92),
+                    new THREE.Vector2(23.0, -1.92)
+                ];
+                const woodRim = new THREE.Mesh(
+                    new THREE.LatheGeometry(rimPoints, 128),
+                    mats.walnut
+                );
+                woodRim.receiveShadow = true;
+                woodRim.castShadow = true;
+                group.add(woodRim);
+
+                // Subtle brushed brass museum inlay ring nestled in the molding groove
+                const brassTrim = new THREE.Mesh(
+                    new THREE.TorusGeometry(24.26, 0.065, 12, 128),
+                    mats.brass
+                );
+                brassTrim.rotation.x = Math.PI * 0.5;
+                brassTrim.position.y = -0.68;
+                group.add(brassTrim);
+
+                // Wide matte charcoal exhibition table apron beneath the carved rim
+                const tableTop = new THREE.Mesh(
+                    new THREE.CylinderGeometry(28.5, 29.0, 0.9, 96),
+                    mats.exhibitionSlate
+                );
+                tableTop.position.y = -2.35;
+                tableTop.receiveShadow = true;
+                group.add(tableTop);
+
+                // Gallery floor far below
+                const galleryFloor = new THREE.Mesh(
+                    new THREE.CircleGeometry(75, 48),
+                    new THREE.MeshStandardMaterial({ color: 0x161412, roughness: 0.72, metalness: 0.08 })
+                );
+                galleryFloor.rotation.x = -Math.PI * 0.5;
+                galleryFloor.position.y = -3.0;
+                galleryFloor.receiveShadow = true;
+                group.add(galleryFloor);
+
+                // 3. Cobblestone Diorama Terrain Base, Piazza & Raised Sidewalks
+                const basePlate = new THREE.Mesh(
+                    new THREE.CylinderGeometry(22.75, 22.75, 0.34, 96),
+                    mats.cobble
+                );
+                basePlate.position.y = -0.17;
+                basePlate.receiveShadow = true;
+                group.add(basePlate);
+
+                // Elliptical ring road with slightly darker basalt wheel patina
+                const roadShape = new THREE.Shape();
+                roadShape.absellipse(0, 0, 16.5, 14.3, 0, Math.PI * 2, false, 0);
+                const roadHole = new THREE.Path();
+                roadHole.absellipse(0, 0, 12.85, 10.95, 0, Math.PI * 2, true, 0);
+                roadShape.holes.push(roadHole);
+
+                const roadMesh = new THREE.Mesh(
+                    new THREE.ShapeGeometry(roadShape, 84).rotateX(-Math.PI * 0.5),
+                    mats.road
+                );
+                roadMesh.position.y = 0.015;
+                roadMesh.receiveShadow = true;
+                group.add(roadMesh);
+
+                // Subtle white Roman crosswalk stripes on the boulevard
+                const crosswalkAngles = [0.55, 2.25, -1.15];
+                const stripeGeom = new THREE.BoxGeometry(0.18, 0.012, 0.92);
+                const stripeMat = new THREE.MeshStandardMaterial({ color: 0xd8d2c5, roughness: 0.92 });
+                crosswalkAngles.forEach(ang => {
+                    for (let s = -3; s <= 3; s++) {
+                        const rFrac = 13.4 + (s + 3) * 0.42;
+                        const rx = rFrac;
+                        const rz = rFrac * (12.6 / 14.7);
+                        const stripe = new THREE.Mesh(stripeGeom, stripeMat);
+                        stripe.position.set(rx * Math.cos(ang), 0.022, rz * Math.sin(ang));
+                        stripe.rotation.y = -ang;
+                        stripe.receiveShadow = true;
+                        group.add(stripe);
+                    }
+                });
+
+                // Inner raised Piazza del Colosseo travertine apron
+                const piazzaGeom = new THREE.CylinderGeometry(1, 1.015, 0.14, 84);
+                piazzaGeom.scale(12.75, 1, 10.85);
+                const piazza = new THREE.Mesh(piazzaGeom, mats.piazzaStone);
+                piazza.position.y = 0.07;
+                piazza.receiveShadow = true;
+                group.add(piazza);
+
+                // Outer raised cobblestone/travertine city sidewalk plateau
+                const curbShape = new THREE.Shape();
+                curbShape.absellipse(0, 0, 22.72, 22.72, 0, Math.PI * 2, false, 0);
+                const curbHole = new THREE.Path();
+                curbHole.absellipse(0, 0, 16.55, 14.35, 0, Math.PI * 2, true, 0);
+                curbShape.holes.push(curbHole);
+
+                const curbGeom = new THREE.ExtrudeGeometry(curbShape, {
+                    depth: 0.13,
+                    bevelEnabled: true,
+                    bevelThickness: 0.015,
+                    bevelSize: 0.02,
+                    bevelSegments: 1,
+                    curveSegments: 84
+                });
+                curbGeom.rotateX(-Math.PI * 0.5);
+                const curbMesh = new THREE.Mesh(curbGeom, mats.sidewalk);
+                curbMesh.position.y = 0.0;
+                curbMesh.receiveShadow = true;
+                group.add(curbMesh);
+
+                // Landscaped foreground & perimeter Roman park turf mounds
+                const parks = [
+                    { x: 1.5, z: 18.2, rx: 7.4, rz: 3.3, rot: -0.05 },
+                    { x: 13.8, z: 13.2, rx: 4.5, rz: 2.6, rot: -0.68 },
+                    { x: -13.6, z: 13.6, rx: 3.6, rz: 2.2, rot: 0.62 },
+                    { x: 16.2, z: -10.5, rx: 4.4, rz: 2.8, rot: -0.58 },
+                    { x: -16.8, z: -9.8, rx: 3.8, rz: 2.4, rot: 0.50 },
+                    { x: 0.0, z: -18.8, rx: 6.4, rz: 2.8, rot: 0.0 }
+                ];
+                parks.forEach(p => {
+                    const g = new THREE.CylinderGeometry(0.95, 1.04, 0.16, 36);
+                    g.scale(p.rx, 1, p.rz);
+                    const turf = new THREE.Mesh(g, mats.turf);
+                    turf.position.set(p.x, 0.14, p.z);
+                    turf.rotation.y = p.rot;
+                    turf.receiveShadow = true;
+                    group.add(turf);
+                });
+
+                // Pale gravel footpath cutting gently across the foreground park
+                const pathMesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.1, 0.04, 4.8),
+                    mats.arenaSand
+                );
+                pathMesh.position.set(2.2, 0.22, 18.4);
+                pathMesh.rotation.y = 0.18;
+                pathMesh.receiveShadow = true;
+                group.add(pathMesh);
+
+                // Scattered miniature ancient marble ruin blocks in the foreground garden
+                const ruinBlocks = [
+                    [0.2, 17.6, 0.55, 0.34, 0.42], [-0.5, 18.2, 0.38, 0.26, 0.38],
+                    [4.2, 17.8, 0.62, 0.30, 0.36], [4.8, 18.4, 0.34, 0.45, 0.34]
+                ];
+                ruinBlocks.forEach(rb => {
+                    const m = new THREE.Mesh(new THREE.BoxGeometry(rb[2], rb[3], rb[4]), mats.travertine);
+                    m.position.set(rb[0], 0.22 + rb[3] * 0.5, rb[1]);
+                    m.rotation.y = rand() * Math.PI;
+                    m.castShadow = true;
+                    m.receiveShadow = true;
+                    group.add(m);
+                });
+
+                // Stone bollards lining the Piazza del Colosseo perimeter (Instanced)
+                const bollardCount = 54;
+                const bollardInst = new THREE.InstancedMesh(
+                    new THREE.CylinderGeometry(0.055, 0.068, 0.28, 7),
+                    mats.travertineLight,
+                    bollardCount
+                );
+                bollardInst.castShadow = true;
+                const dummy = new THREE.Object3D();
+                for (let i = 0; i < bollardCount; i++) {
+                    const a = (i / bollardCount) * Math.PI * 2;
+                    dummy.position.set(12.48 * Math.cos(a), 0.26, 10.58 * Math.sin(a));
+                    dummy.rotation.set(0, 0, 0);
+                    dummy.scale.set(1, 1, 1);
+                    dummy.updateMatrix();
+                    bollardInst.setMatrixAt(i, dummy.matrix);
+                }
+                bollardInst.instanceMatrix.needsUpdate = true;
+                group.add(bollardInst);
+
+                return group;
+            }
+
+            /* =========================================================================
+               BUILD ULTRA-DETAILED 64-BAY MINIATURE COLOSSEUM
+               ========================================================================= */
+
+            function buildColosseum(mats) {
+                const colosseum = new THREE.Group();
+                colosseum.position.y = 0.14;
+
+                // Two-step elliptical travertine stylobate podium beneath the facade
+                for (let s = 0; s < 2; s++) {
+                    const stepGeom = new THREE.CylinderGeometry(1, 1.006, 0.12, 84);
+                    stepGeom.scale(11.15 - s * 0.28, 1, 9.25 - s * 0.26);
+                    const step = new THREE.Mesh(stepGeom, s === 0 ? mats.travertineDark : mats.travertineLight);
+                    step.position.y = 0.06 + s * 0.11;
+                    step.receiveShadow = true;
+                    step.castShadow = true;
+                    colosseum.add(step);
+                }
+
+                const yOrigin = 0.22;
+                const numBays = 64;
+                const dTheta = (Math.PI * 2) / numBays;
+
+                // Computes exact position, width & outward-facing rotation for bay i along ellipse (a, b)
+                function bayTransform(a, b, i) {
+                    const t1 = i * dTheta;
+                    const t2 = (i + 1) * dTheta;
+                    const x1 = a * Math.cos(t1), z1 = b * Math.sin(t1);
+                    const x2 = a * Math.cos(t2), z2 = b * Math.sin(t2);
+                    const mx = (x1 + x2) * 0.5;
+                    const mz = (z1 + z2) * 0.5;
+                    const dx = x2 - x1;
+                    const dz = z2 - z1;
+                    const w = Math.hypot(dx, dz);
+                    // Local +Z faces outward from ellipse
+                    const ry = Math.atan2(dz, -dx);
+                    return { mx, mz, w, ry, theta: (t1 + t2) * 0.5 };
+                }
+
+                // Shared unit geometries
+                const outerArchGeom = createArchGeometry(1.0, 1.38, 0.44, 0.56, 0.50);
+                const innerArchGeom = createArchGeometry(1.0, 1.32, 0.38, 0.58, 0.50);
+                const archivoltGeom = createArchivoltGeometry(0.275, 0.345, 0.08);
+                const atticWinGeom = createAtticGeometry(1.0, 1.54, 0.36, true);
+                const atticSolidGeom = createAtticGeometry(1.0, 1.54, 0.36, false);
+
+                // Collect instanced architectural moldings for ultra-crisp detail at high FPS
+                const colMatrices = [];
+                const capMatrices = [];
+                const corbelMatrices = [];
+                const corniceMatrices = [];
+                const vaultMatrices = [];
+                const gateMatrices = [];
+
+                const mHelper = new THREE.Object3D();
+                function pushInstance(arr, px, py, pz, ry, sx, sy, sz) {
+                    mHelper.position.set(px, py, pz);
+                    mHelper.rotation.set(0, ry, 0);
+                    mHelper.scale.set(sx, sy, sz);
+                    mHelper.updateMatrix();
+                    arr.push(mHelper.matrix.clone());
+                }
+
+                // Helper to transform local bay coordinates into colosseum group space
+                function localToWorld(tr, lx, ly, lz) {
+                    const cos = Math.cos(tr.ry);
+                    const sin = Math.sin(tr.ry);
+                    return {
+                        x: tr.mx + lx * cos + lz * sin,
+                        y: ly,
+                        z: tr.mz - lx * sin + lz * cos
+                    };
+                }
+
+                // ---------------------------------------------------------------------
+                // 1. OUTER NORTHERN WALL (Iconic 4-story standing ruin, bays 31..60)
+                // ---------------------------------------------------------------------
+                const outerA = 10.45, outerB = 8.60;
+                const tierH = 1.38;
+
+                function getOuterTierCount(i) {
+                    if (i >= 33 && i <= 58) return 4;
+                    if (i === 32 || i === 59) return 3;
+                    if (i === 31 || i === 60) return 2;
+                    if (i === 30 || i === 61) return 1;
+                    return 0;
+                }
+
+                for (let i = 0; i < numBays; i++) {
+                    const maxTiers = getOuterTierCount(i);
+                    if (maxTiers === 0) continue;
+
+                    const tr = bayTransform(outerA, outerB, i);
+                    const bayGroup = new THREE.Group();
+                    bayGroup.position.set(tr.mx, yOrigin, tr.mz);
+                    bayGroup.rotation.y = tr.ry;
+
+                    const archTiers = Math.min(3, maxTiers);
+                    for (let t = 0; t < archTiers; t++) {
+                        const yb = t * tierH;
+                        // Subtle per-bay travertine aging variation
+                        const stoneMat = (i + t) % 5 === 0 ? mats.travertineDark : mats.travertine;
+
+                        const arch = new THREE.Mesh(outerArchGeom, stoneMat);
+                        arch.scale.x = tr.w * 1.035;
+                        arch.position.y = yb;
+                        arch.castShadow = true;
+                        arch.receiveShadow = true;
+                        bayGroup.add(arch);
+
+                        // Projecting sculpted archivolt ring on outer face
+                        const av = new THREE.Mesh(archivoltGeom, mats.travertineLight);
+                        av.scale.set(tr.w, tr.w * 0.96, 1);
+                        av.position.set(0, yb + tierH * 0.50, 0.22);
+                        bayGroup.add(av);
+
+                        // Ground-floor wrought-iron entrance grilles on alternate arches
+                        if (t === 0 && i % 2 === 0) {
+                            const gp = localToWorld(tr, 0, yOrigin + yb + 0.45, -0.05);
+                            pushInstance(gateMatrices, gp.x, gp.y, gp.z, tr.ry, tr.w * 0.52, 0.88, 0.04);
+                        }
+
+                        // Engaged half-column + base + capital on pier edge
+                        const cp = localToWorld(tr, tr.w * 0.495, yOrigin + yb + tierH * 0.48, 0.23);
+                        pushInstance(colMatrices, cp.x, cp.y, cp.z, tr.ry, 1, 1, 1);
+
+                        const capTop = localToWorld(tr, tr.w * 0.495, yOrigin + yb + tierH - 0.12, 0.24);
+                        pushInstance(capMatrices, capTop.x, capTop.y, capTop.z, tr.ry, 1, 1, 1);
+
+                        // Deep projecting entablature cornice
+                        const ep = localToWorld(tr, 0, yOrigin + yb + tierH - 0.04, 0.06);
+                        pushInstance(corniceMatrices, ep.x, ep.y, ep.z, tr.ry, tr.w * 1.06, 1.0, 1.0);
+
+                        // Ambulatory vault floor slab spanning inward to Ring 2
+                        if (t >= 1) {
+                            const vp = localToWorld(tr, 0, yOrigin + yb - 0.02, -0.62);
+                            pushInstance(vaultMatrices, vp.x, vp.y, vp.z, tr.ry, tr.w * 1.04, 1.0, 1.0);
+                        }
+                    }
+
+                    // 4th-Story Attic Wall
+                    if (maxTiers === 4) {
+                        const yAttic = 3 * tierH;
+                        const attic = new THREE.Mesh(
+                            (i % 2 === 0) ? atticWinGeom : atticSolidGeom,
+                            mats.travertine
+                        );
+                        attic.scale.x = tr.w * 1.035;
+                        attic.position.y = yAttic;
+                        attic.castShadow = true;
+                        attic.receiveShadow = true;
+                        bayGroup.add(attic);
+
+                        // Engaged flat pilaster
+                        const pil = localToWorld(tr, tr.w * 0.495, yOrigin + yAttic + 0.77, 0.20);
+                        pushInstance(colMatrices, pil.x, pil.y, pil.z, tr.ry, 0.85, 1.14, 0.65);
+
+                        // 3 Velarium mast corbel brackets per bay along upper attic frieze
+                        for (let k = -1; k <= 1; k++) {
+                            const kp = localToWorld(tr, k * tr.w * 0.24, yOrigin + yAttic + 1.18, 0.22);
+                            pushInstance(corbelMatrices, kp.x, kp.y, kp.z, tr.ry, 1, 1, 1);
+                        }
+
+                        // Top crown cornice (eroded right at the broken extremities)
+                        if (i >= 34 && i <= 57) {
+                            const topC = localToWorld(tr, 0, yOrigin + yAttic + 1.52, 0.08);
+                            pushInstance(corniceMatrices, topC.x, topC.y, topC.z, tr.ry, tr.w * 1.07, 1.25, 1.15);
+                        } else {
+                            // Jagged weathered ruin blocks at broken edge
+                            const crumb = new THREE.Mesh(
+                                new THREE.BoxGeometry(tr.w * 0.55, 0.22, 0.34),
+                                mats.travertineDark
+                            );
+                            crumb.position.set(i === 33 ? tr.w * 0.2 : -tr.w * 0.2, yAttic + 1.60, 0);
+                            bayGroup.add(crumb);
+                        }
+                    }
+
+                    colosseum.add(bayGroup);
+                }
+
+                // Iconic Stern & Valadier Triangular Brick Buttresses stabilizing the broken outer wall ends
+                [31.5, 59.5].forEach((bayFloat, idx) => {
+                    const tr = bayTransform(outerA, outerB, Math.floor(bayFloat));
+                    const bShape = new THREE.Shape();
+                    bShape.moveTo(0, 0);
+                    bShape.lineTo(1.75, 0);
+                    bShape.lineTo(0, 4.45);
+                    bShape.closePath();
+
+                    const bGeom = new THREE.ExtrudeGeometry(bShape, { depth: 0.48, bevelEnabled: false });
+                    bGeom.translate(0, 0, -0.24);
+                    const buttress = new THREE.Mesh(bGeom, mats.romanBrick);
+                    buttress.position.set(tr.mx, yOrigin, tr.mz);
+                    buttress.rotation.y = tr.ry + (idx === 0 ? Math.PI : 0);
+                    buttress.castShadow = true;
+                    buttress.receiveShadow = true;
+                    colosseum.add(buttress);
+                });
+
+                // ---------------------------------------------------------------------
+                // 2. SECOND RING (Complete 360° Inner Travertine & Brick Facade)
+                // ---------------------------------------------------------------------
+                const ring2A = 9.18, ring2B = 7.42;
+                const tierH2 = 1.32;
+
+                for (let i = 0; i < numBays; i++) {
+                    const tr = bayTransform(ring2A, ring2B, i);
+                    const bayGroup = new THREE.Group();
+                    bayGroup.position.set(tr.mx, yOrigin, tr.mz);
+                    bayGroup.rotation.y = tr.ry;
+
+                    // Authentic irregular eroded roofline along the southern exposed side
+                    let tiers = 3;
+                    if ((i >= 10 && i <= 14) || (i >= 20 && i <= 22)) {
+                        tiers = 2;
+                    }
+
+                    for (let t = 0; t < tiers; t++) {
+                        const yb = t * tierH2;
+                        // Exposed Roman brick core on upper southern arches where travertine was quarried
+                        const isExposedBrick = (t === 2 && i >= 2 && i <= 28) || (t === 1 && i >= 11 && i <= 14);
+                        const mat = isExposedBrick ? mats.romanBrick : (t === 0 ? mats.travertine : mats.travertineDark);
+
+                        const arch = new THREE.Mesh(innerArchGeom, mat);
+                        arch.scale.x = tr.w * 1.04;
+                        arch.position.y = yb;
+                        arch.castShadow = true;
+                        arch.receiveShadow = true;
+                        bayGroup.add(arch);
+
+                        // Subtle cornice on Ring 2
+                        const ep = localToWorld(tr, 0, yOrigin + yb + tierH2 - 0.03, 0.02);
+                        pushInstance(corniceMatrices, ep.x, ep.y, ep.z, tr.ry, tr.w * 1.05, 0.72, 0.78);
+                    }
+
+                    // Irregular weathered masonry parapet on exposed southern 3rd-story crest
+                    if (tiers === 3 && i >= 3 && i <= 27 && i % 2 === 0) {
+                        const cap = new THREE.Mesh(
+                            new THREE.BoxGeometry(tr.w * 0.92, randRange(0.16, 0.38), 0.34),
+                            mats.romanBrick
+                        );
+                        cap.position.y = 3 * tierH2 + 0.14;
+                        cap.castShadow = true;
+                        bayGroup.add(cap);
+                    }
+
+                    colosseum.add(bayGroup);
+                }
+
+                // ---------------------------------------------------------------------
+                // 3. THIRD RING, RADIAL VAULT RIBS & MULTI-TIER CAVEA SEATING
+                // ---------------------------------------------------------------------
+                const radialCount = 48;
+                const dRad = (Math.PI * 2) / radialCount;
+
+                // Sloped radial brick & tufa masonry walls supporting the seating bowl
+                const ribShape = new THREE.Shape();
+                ribShape.moveTo(0, 0);
+                ribShape.lineTo(2.95, 0);
+                ribShape.lineTo(2.95, 0.98);
+                ribShape.lineTo(0, 3.05);
+                ribShape.closePath();
+
+                // Cut an interior corridor archway right through each radial wall!
+                const corrHole = new THREE.Path();
+                corrHole.moveTo(0.85, 0);
+                corrHole.lineTo(1.55, 0);
+                corrHole.lineTo(1.55, 1.05);
+                corrHole.absarc(1.2, 1.05, 0.35, 0, Math.PI, false);
+                corrHole.lineTo(0.85, 0);
+                corrHole.closePath();
+                ribShape.holes.push(corrHole);
+
+                const ribGeom = new THREE.ExtrudeGeometry(ribShape, { depth: 0.21, bevelEnabled: false });
+                ribGeom.translate(0, 0, -0.105);
+
+                const ribInst = new THREE.InstancedMesh(ribGeom, mats.romanBrick, radialCount);
+                ribInst.castShadow = true;
+                ribInst.receiveShadow = true;
+                for (let i = 0; i < radialCount; i++) {
+                    const th = i * dRad;
+                    const x = 8.45 * Math.cos(th);
+                    const z = 6.75 * Math.sin(th);
+                    mHelper.position.set(x, yOrigin, z);
+                    mHelper.rotation.set(0, Math.atan2(-z, x) + Math.PI, 0);
+                    mHelper.scale.set(1, 1, 1);
+                    mHelper.updateMatrix();
+                    ribInst.setMatrixAt(i, mHelper.matrix);
+                }
+                ribInst.instanceMatrix.needsUpdate = true;
+                colosseum.add(ribInst);
+
+                // Concentric stepped Cavea seating tiers with authentic ruined gaps
+                const caveaRows = [
+                    { a: 6.00, b: 4.50, y: 1.00, w: 0.46, sA: 0.0, eA: Math.PI * 2.0 },
+                    { a: 6.46, b: 4.92, y: 1.34, w: 0.46, sA: 0.0, eA: Math.PI * 2.0 },
+                    { a: 6.92, b: 5.36, y: 1.72, w: 0.48, sA: Math.PI * 0.78, eA: Math.PI * 2.24 },
+                    { a: 7.40, b: 5.82, y: 2.12, w: 0.50, sA: Math.PI * 0.88, eA: Math.PI * 2.16 },
+                    { a: 7.90, b: 6.28, y: 2.54, w: 0.50, sA: Math.PI * 0.96, eA: Math.PI * 2.06 },
+                    { a: 8.38, b: 6.72, y: 2.94, w: 0.44, sA: Math.PI * 1.05, eA: Math.PI * 1.96 }
+                ];
+
+                caveaRows.forEach((cr, idx) => {
+                    const shape = new THREE.Shape();
+                    const segs = 56;
+                    for (let s = 0; s <= segs; s++) {
+                        const a = cr.sA + (cr.eA - cr.sA) * (s / segs);
+                        const px = (cr.a + cr.w * 0.5) * Math.cos(a);
+                        const py = (cr.b + cr.w * 0.5) * Math.sin(a);
+                        if (s === 0) shape.moveTo(px, py);
+                        else shape.lineTo(px, py);
+                    }
+                    for (let s = segs; s >= 0; s--) {
+                        const a = cr.sA + (cr.eA - cr.sA) * (s / segs);
+                        const px = (cr.a - cr.w * 0.5) * Math.cos(a);
+                        const py = (cr.b - cr.w * 0.5) * Math.sin(a);
+                        shape.lineTo(px, py);
+                    }
+                    shape.closePath();
+
+                    const geom = new THREE.ExtrudeGeometry(shape, { depth: 0.24, bevelEnabled: false });
+                    geom.rotateX(-Math.PI * 0.5);
+                    const mesh = new THREE.Mesh(geom, idx % 2 === 0 ? mats.travertineLight : mats.travertine);
+                    mesh.position.y = yOrigin + cr.y;
+                    mesh.castShadow = true;
+                    mesh.receiveShadow = true;
+                    colosseum.add(mesh);
+                });
+
+                // Dark recessed Vomitoria portals along the mid-cavea ring
+                for (let i = 0; i < 12; i++) {
+                    const a = Math.PI * 1.0 + (i / 11) * Math.PI * 1.0;
+                    const vx = 7.25 * Math.cos(a);
+                    const vz = 5.65 * Math.sin(a);
+                    const vom = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.42, 0.34, 0.36),
+                        mats.shadowCore
+                    );
+                    vom.position.set(vx, yOrigin + 2.04, vz);
+                    vom.rotation.y = Math.atan2(-vz, vx);
+                    colosseum.add(vom);
+                }
+
+                // ---------------------------------------------------------------------
+                // 4. ARENA PODIUM, RECONSTRUCTED TIMBER DECK & INTRICATE HYPOGEUM
+                // ---------------------------------------------------------------------
+                const arenaA = 5.45, arenaB = 3.95;
+
+                // Excavated dusty earth hypogeum floor
+                const hypoFloor = new THREE.Mesh(
+                    new THREE.CylinderGeometry(1, 1, 0.08, 64),
+                    mats.soil
+                );
+                hypoFloor.scale.set(arenaA, 1, arenaB);
+                hypoFloor.position.y = yOrigin + 0.03;
+                hypoFloor.receiveShadow = true;
+                colosseum.add(hypoFloor);
+
+                // Elliptical travertine podium wall encircling the arena
+                const podShape = new THREE.Shape();
+                podShape.absellipse(0, 0, arenaA + 0.42, arenaB + 0.42, 0, Math.PI * 2, false, 0);
+                const podHole = new THREE.Path();
+                podHole.absellipse(0, 0, arenaA, arenaB, 0, Math.PI * 2, true, 0);
+                podShape.holes.push(podHole);
+
+                const podMesh = new THREE.Mesh(
+                    new THREE.ExtrudeGeometry(podShape, { depth: 0.96, bevelEnabled: false, curveSegments: 64 }).rotateX(-Math.PI * 0.5),
+                    mats.travertineDark
+                );
+                podMesh.position.y = yOrigin;
+                podMesh.castShadow = true;
+                podMesh.receiveShadow = true;
+                colosseum.add(podMesh);
+
+                // 4 Concentric Elliptical Hypogeum Subterranean Brick Labyrinth Rings
+                const hypoRings = [
+                    { a: 4.82, b: 3.38, h: 0.72 },
+                    { a: 4.02, b: 2.66, h: 0.68 },
+                    { a: 3.16, b: 1.92, h: 0.64 },
+                    { a: 2.28, b: 1.18, h: 0.60 }
+                ];
+                hypoRings.forEach((hr, rIdx) => {
+                    const segs = 32 - rIdx * 4;
+                    for (let s = 0; s < segs; s++) {
+                        // Leave authentic axial corridors & doorways
+                        if (s % 6 === 0) continue;
+                        const t1 = (s / segs) * Math.PI * 2;
+                        const t2 = ((s + 0.82) / segs) * Math.PI * 2;
+                        const x1 = hr.a * Math.cos(t1), z1 = hr.b * Math.sin(t1);
+                        const x2 = hr.a * Math.cos(t2), z2 = hr.b * Math.sin(t2);
+                        const len = Math.hypot(x2 - x1, z2 - z1);
+                        const w = new THREE.Mesh(
+                            new THREE.BoxGeometry(len, hr.h, 0.14),
+                            (s % 3 === 0) ? mats.travertineDark : mats.romanBrick
+                        );
+                        w.position.set((x1 + x2) * 0.5, yOrigin + hr.h * 0.5, (z1 + z2) * 0.5);
+                        w.rotation.y = Math.atan2(-(z2 - z1), x2 - x1);
+                        w.castShadow = true;
+                        w.receiveShadow = true;
+                        colosseum.add(w);
+                    }
+                });
+
+                // Central subterranean axial chambers & service piers
+                for (let x = -4.2; x <= 2.4; x += 0.78) {
+                    for (const zSide of [-0.52, 0.52]) {
+                        const chamber = new THREE.Mesh(
+                            new THREE.BoxGeometry(0.13, 0.65, 0.72),
+                            mats.romanBrick
+                        );
+                        chamber.position.set(x, yOrigin + 0.34, zSide);
+                        chamber.castShadow = true;
+                        chamber.receiveShadow = true;
+                        colosseum.add(chamber);
+                    }
+                }
+
+                // Reconstructed eastern sand/timber arena floor deck
+                const deckShape = new THREE.Shape();
+                const deckSegs = 28;
+                for (let s = 0; s <= deckSegs; s++) {
+                    const a = -Math.PI * 0.35 + (Math.PI * 0.70) * (s / deckSegs);
+                    const px = arenaA * Math.cos(a);
+                    const py = arenaB * Math.sin(a);
+                    if (s === 0) deckShape.moveTo(px, py);
+                    else deckShape.lineTo(px, py);
+                }
+                deckShape.closePath();
+
+                const deckMesh = new THREE.Mesh(
+                    new THREE.ExtrudeGeometry(deckShape, { depth: 0.11, bevelEnabled: false }).rotateX(-Math.PI * 0.5),
+                    mats.arenaSand
+                );
+                deckMesh.position.y = yOrigin + 0.84;
+                deckMesh.receiveShadow = true;
+                deckMesh.castShadow = true;
+                colosseum.add(deckMesh);
+
+                // Commit all instanced Colosseum moldings (columns, capitals, corbels, cornices, vaults, gates)
+                function commitInstanced(geom, mat, matrices, cast, recv) {
+                    if (!matrices.length) return;
+                    const inst = new THREE.InstancedMesh(geom, mat, matrices.length);
+                    inst.castShadow = cast;
+                    inst.receiveShadow = recv;
+                    for (let i = 0; i < matrices.length; i++) {
+                        inst.setMatrixAt(i, matrices[i]);
+                    }
+                    inst.instanceMatrix.needsUpdate = true;
+                    colosseum.add(inst);
+                }
+
+                commitInstanced(new THREE.CylinderGeometry(0.056, 0.064, 1.28, 8), mats.travertineLight, colMatrices, true, true);
+                commitInstanced(new THREE.BoxGeometry(0.16, 0.10, 0.16), mats.travertineLight, capMatrices, true, false);
+                commitInstanced(new THREE.BoxGeometry(0.07, 0.12, 0.12), mats.travertineLight, corbelMatrices, true, false);
+                commitInstanced(new THREE.BoxGeometry(1.0, 0.125, 0.56), mats.travertineLight, corniceMatrices, true, true);
+                commitInstanced(new THREE.BoxGeometry(1.0, 0.11, 1.25), mats.travertineDark, vaultMatrices, false, true);
+                commitInstanced(new THREE.BoxGeometry(1.0, 1.0, 1.0), mats.darkIron, gateMatrices, false, false);
+
+                return colosseum;
+            }
+
+            /* =========================================================================
+               BUILD SCULPTED MINIATURE ROMAN PALAZZI (3D WINDOWS, SHUTTERS & ROOFS)
+               ========================================================================= */
+
+            function buildRomanCity(mats) {
+                const cityGroup = new THREE.Group();
+
+                const palette = ['#d8b482', '#c88d65', '#dfd0b4', '#cfa174', '#c57f5f', '#d4be98', '#cbb18b'];
+                const stuccoMats = palette.map(hex => new THREE.MeshStandardMaterial({
+                    map: createStuccoTexture(hex),
+                    roughness: 0.92,
+                    metalness: 0.02
+                }));
+
+                const shutterMat = new THREE.MeshStandardMaterial({ color: 0x4c5d46, roughness: 0.88 });
+                const shutterBrown = new THREE.MeshStandardMaterial({ color: 0x5c4132, roughness: 0.88 });
+                const windowGlassMat = new THREE.MeshStandardMaterial({ color: 0x1e1b19, roughness: 0.25, metalness: 0.35 });
+                const warmWindowMat = new THREE.MeshStandardMaterial({
+                    color: 0xffd596,
+                    emissive: 0xffb357,
+                    emissiveIntensity: 0.55,
+                    roughness: 0.4
+                });
+
+                // Collect instanced 3D window frames, glass, shutters & sills across all Roman palazzi
+                const winGlassArr = [];
+                const winWarmArr = [];
+                const winTrimArr = [];
+                const shutterArr = [];
+                const m = new THREE.Object3D();
+
+                function addBuildingBlock(spec, matIdx) {
+                    const bGroup = new THREE.Group();
+                    bGroup.position.set(spec.x, 0.13, spec.z);
+                    bGroup.rotation.y = spec.rot;
+
+                    const { w, d, h, floors, style } = spec;
+                    const bodyMat = stuccoMats[matIdx % stuccoMats.length];
+
+                    // Main masonry volume
+                    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bodyMat);
+                    body.position.y = h * 0.5;
+                    body.castShadow = true;
+                    body.receiveShadow = true;
+                    bGroup.add(body);
+
+                    // Horizontal stone stringcourses between floors
+                    for (let f = 1; f <= floors; f++) {
+                        const fy = (f / floors) * h;
+                        const isTop = f === floors;
+                        const band = new THREE.Mesh(
+                            new THREE.BoxGeometry(w + (isTop ? 0.24 : 0.08), isTop ? 0.15 : 0.06, d + (isTop ? 0.24 : 0.08)),
+                            mats.travertineLight
+                        );
+                        band.position.y = fy - (isTop ? 0.04 : 0.02);
+                        band.castShadow = isTop;
+                        bGroup.add(band);
+                    }
+
+                    // Populate 3D recessed windows, stone lintels & shutters on all 4 facades
+                    bGroup.updateMatrixWorld(true);
+                    const bWorldMat = new THREE.Matrix4().compose(
+                        bGroup.position,
+                        new THREE.Quaternion().setFromEuler(bGroup.rotation),
+                        new THREE.Vector3(1, 1, 1)
+                    );
+
+                    function populateFacade(faceLen, faceOffsetZ, faceRotY) {
+                        const cols = Math.max(2, Math.floor(faceLen / 0.72));
+                        const spacing = faceLen / (cols + 0.4);
+                        const floorH = h / floors;
+
+                        for (let f = 0; f < floors; f++) {
+                            const fy = f * floorH + floorH * 0.52;
+                            const isGround = f === 0;
+                            const winW = isGround ? 0.34 : 0.26;
+                            const winH = isGround ? floorH * 0.68 : floorH * 0.52;
+
+                            for (let c = 0; c < cols; c++) {
+                                const fx = -faceLen * 0.5 + spacing * (c + 0.7);
+                                // Local position on this facade
+                                const localM = new THREE.Matrix4();
+                                const qFace = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), faceRotY);
+                                const posFace = new THREE.Vector3(fx, isGround ? winH * 0.5 : fy, faceOffsetZ)
+                                    .applyQuaternion(qFace);
+
+                                // Window glass pane
+                                localM.compose(posFace, qFace, new THREE.Vector3(winW, winH, 0.04));
+                                const finalM = bWorldMat.clone().multiply(localM);
+                                if (!isGround && rand() < 0.09) winWarmArr.push(finalM);
+                                else winGlassArr.push(finalM);
+
+                                // Stone lintel & sill
+                                if (!isGround) {
+                                    const posLintel = new THREE.Vector3(fx, fy + winH * 0.5 + 0.035, faceOffsetZ + 0.03)
+                                        .applyQuaternion(qFace);
+                                    localM.compose(posLintel, qFace, new THREE.Vector3(winW + 0.10, 0.06, 0.08));
+                                    winTrimArr.push(bWorldMat.clone().multiply(localM));
+
+                                    const posSill = new THREE.Vector3(fx, fy - winH * 0.5 - 0.025, faceOffsetZ + 0.035)
+                                        .applyQuaternion(qFace);
+                                    localM.compose(posSill, qFace, new THREE.Vector3(winW + 0.10, 0.05, 0.09));
+                                    winTrimArr.push(bWorldMat.clone().multiply(localM));
+
+                                    // Left & Right wooden shutters
+                                    for (const side of [-1, 1]) {
+                                        const posSh = new THREE.Vector3(fx + side * (winW * 0.5 + 0.055), fy, faceOffsetZ + 0.025)
+                                            .applyQuaternion(qFace);
+                                        localM.compose(posSh, qFace, new THREE.Vector3(0.09, winH, 0.03));
+                                        shutterArr.push(bWorldMat.clone().multiply(localM));
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    populateFacade(w, d * 0.5 + 0.01, 0);
+                    populateFacade(w, d * 0.5 + 0.01, Math.PI);
+                    populateFacade(d, w * 0.5 + 0.01, Math.PI * 0.5);
+                    populateFacade(d, w * 0.5 + 0.01, -Math.PI * 0.5);
+
+                    // Sculpted Roman Terracotta Roof + Ridge Cap + Chimneys
+                    if (style === 'hip') {
+                        const rH = 0.88;
+                        const maxSide = Math.max(w, d);
+                        const roof = new THREE.Mesh(
+                            new THREE.ConeGeometry(maxSide * 0.74, rH, 4),
+                            mats.roofTile
+                        );
+                        roof.rotation.y = Math.PI * 0.25;
+                        roof.scale.set((w + 0.28) / maxSide, 1, (d + 0.28) / maxSide);
+                        roof.position.y = h + rH * 0.5 + 0.04;
+                        roof.castShadow = true;
+                        roof.receiveShadow = true;
+                        bGroup.add(roof);
+                    } else if (style === 'gable') {
+                        const rH = 0.82;
+                        const gShape = new THREE.Shape();
+                        gShape.moveTo(-(d + 0.30) * 0.5, 0);
+                        gShape.lineTo((d + 0.30) * 0.5, 0);
+                        gShape.lineTo(0, rH);
+                        gShape.closePath();
+
+                        const gGeom = new THREE.ExtrudeGeometry(gShape, { depth: w + 0.24, bevelEnabled: false });
+                        gGeom.rotateY(Math.PI * 0.5);
+                        gGeom.translate(-(w + 0.24) * 0.5, 0, 0);
+
+                        const roof = new THREE.Mesh(gGeom, mats.roofTile);
+                        roof.position.y = h + 0.06;
+                        roof.castShadow = true;
+                        roof.receiveShadow = true;
+                        bGroup.add(roof);
+
+                        // Terracotta ridge beam
+                        const ridge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.28, 0.09, 0.11), mats.romanBrick);
+                        ridge.position.y = h + rH + 0.06;
+                        bGroup.add(ridge);
+                    } else {
+                        // Classic Roman flat rooftop terrace with balustrade parapet
+                        const parapet = new THREE.Mesh(
+                            new THREE.BoxGeometry(w + 0.10, 0.28, d + 0.10),
+                            mats.travertine
+                        );
+                        parapet.position.y = h + 0.16;
+                        parapet.castShadow = true;
+                        bGroup.add(parapet);
+
+                        // Rooftop penthouse / loggia volume
+                        const pent = new THREE.Mesh(
+                            new THREE.BoxGeometry(w * 0.52, 0.65, d * 0.52),
+                            bodyMat
+                        );
+                        pent.position.set(-w * 0.12, h + 0.35, -d * 0.10);
+                        pent.castShadow = true;
+                        bGroup.add(pent);
+                    }
+
+                    // Rooftop brick chimneys with terracotta pots
+                    for (let ch = 0; ch < 2; ch++) {
+                        const cx = (ch === 0 ? 0.25 : -0.22) * w;
+                        const cz = (ch === 0 ? -0.18 : 0.16) * d;
+                        const chim = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.52, 0.22), mats.romanBrick);
+                        chim.position.set(cx, h + 0.58, cz);
+                        chim.castShadow = true;
+                        bGroup.add(chim);
+                    }
+
+                    cityGroup.add(bGroup);
+                }
+
+                // Carefully curated classic Roman city blocks framing the Colosseum diorama
+                const palazzi = [
+                    // Foreground Left / South-West Roman Corner Block
+                    { x: -15.4, z: 10.6, w: 3.1, d: 2.5, h: 2.35, floors: 2, rot: 0.64, style: 'gable' },
+                    { x: -18.5, z: 6.4, w: 3.8, d: 2.9, h: 3.35, floors: 3, rot: 0.34, style: 'hip' },
+                    { x: -19.6, z: 2.2, w: 3.4, d: 3.1, h: 4.10, floors: 4, rot: 0.12, style: 'gable' },
+                    { x: -18.8, z: -2.5, w: 3.6, d: 2.8, h: 3.15, floors: 3, rot: -0.14, style: 'hip' },
+
+                    // Back Left / North-West Palazzi
+                    { x: -17.0, z: -8.2, w: 3.2, d: 2.6, h: 2.95, floors: 3, rot: 0.48, style: 'flat' },
+                    { x: -14.2, z: -12.8, w: 4.3, d: 3.1, h: 3.85, floors: 4, rot: 0.72, style: 'hip' },
+                    { x: -9.5, z: -15.9, w: 4.0, d: 2.9, h: 3.45, floors: 3, rot: 0.42, style: 'gable' },
+
+                    // Back Right / North-East Palazzi
+                    { x: 10.2, z: -15.5, w: 4.2, d: 3.0, h: 3.65, floors: 3, rot: -0.45, style: 'hip' },
+                    { x: 14.8, z: -12.2, w: 3.6, d: 2.8, h: 3.10, floors: 3, rot: -0.74, style: 'gable' },
+
+                    // Right / East Classic Ochre Palazzi
+                    { x: 19.2, z: -1.8, w: 3.6, d: 2.9, h: 3.30, floors: 3, rot: -0.06, style: 'flat' },
+                    { x: 19.0, z: 2.8, w: 3.9, d: 3.0, h: 4.05, floors: 4, rot: -0.18, style: 'hip' },
+                    { x: 17.5, z: 7.5, w: 3.6, d: 2.7, h: 3.40, floors: 3, rot: -0.44, style: 'gable' }
+                ];
+
+                palazzi.forEach((p, idx) => addBuildingBlock(p, idx));
+
+                // Commit all instanced 3D window assemblies
+                function commitWin(geom, mat, arr) {
+                    if (!arr.length) return;
+                    const inst = new THREE.InstancedMesh(geom, mat, arr.length);
+                    for (let i = 0; i < arr.length; i++) inst.setMatrixAt(i, arr[i]);
+                    inst.instanceMatrix.needsUpdate = true;
+                    cityGroup.add(inst);
+                }
+
+                const unitBox = new THREE.BoxGeometry(1, 1, 1);
+                commitWin(unitBox, windowGlassMat, winGlassArr);
+                commitWin(unitBox, warmWindowMat, winWarmArr);
+                commitWin(unitBox, mats.travertineLight, winTrimArr);
+
+                // Split shutters subtly between sage green and dark umber
+                if (shutterArr.length) {
+                    const half = Math.floor(shutterArr.length * 0.65);
+                    commitWin(unitBox, shutterMat, shutterArr.slice(0, half));
+                    commitWin(unitBox, shutterBrown, shutterArr.slice(half));
+                }
+
+                return cityGroup;
+            }
+
+            /* =========================================================================
+               BUILD ORGANIC ARCHITECTURAL-MODEL FLOCKED FOLIAGE (INSTANCED TUFTS)
+               ========================================================================= */
+
+            function buildFoliage(mats) {
+                const group = new THREE.Group();
+                const tuftMatrices = [];
+                const tuftColors = [];
+                const trunkMatrices = [];
+
+                const dummy = new THREE.Object3D();
+                const col = new THREE.Color();
+
+                const cypressPalette = [0x243820, 0x2f4627, 0x39522e, 0x1e301a];
+                const pinePalette = [0x3b542f, 0x486237, 0x304726, 0x546b3e];
+                const oakPalette = [0x4c6334, 0x5c723e, 0x3c5229, 0x697a45];
+
+                function addTuft(x, y, z, sx, sy, sz, hex) {
+                    dummy.position.set(x, y, z);
+                    dummy.rotation.set(rand() * 3, rand() * 3, rand() * 3);
+                    dummy.scale.set(sx, sy, sz);
+                    dummy.updateMatrix();
+                    tuftMatrices.push(dummy.matrix.clone());
+                    col.setHex(hex);
+                    tuftColors.push(col.clone());
+                }
+
+                function addTrunk(x, y, z, r, h, leanX, leanZ) {
+                    dummy.position.set(x, y + h * 0.5, z);
+                    dummy.rotation.set(leanX, rand() * Math.PI, leanZ);
+                    dummy.scale.set(r, h, r);
+                    dummy.updateMatrix();
+                    trunkMatrices.push(dummy.matrix.clone());
+                }
+
+                // 1. Multi-tuft Italian Cypress trees (organic flocked miniature foliage!)
+                function placeCypress(x, z, scale) {
+                    addTrunk(x, 0.13, z, 0.055 * scale, 0.75 * scale, 0, 0);
+                    const totalH = 3.15 * scale;
+                    const steps = 16;
+                    for (let s = 0; s < steps; s++) {
+                        const f = s / (steps - 1); // 0 bottom -> 1 spire tip
+                        const y = 0.52 * scale + f * totalH;
+                        // Classic flame-shaped slender cypress silhouette
+                        const radiusProfile = Math.sin(Math.pow(f, 0.65) * Math.PI) * 0.34 * scale + 0.05 * scale;
+                        const jitter = (1 - f) * 0.07 * scale;
+                        addTuft(
+                            x + randRange(-jitter, jitter),
+                            y,
+                            z + randRange(-jitter, jitter),
+                            radiusProfile * randRange(0.9, 1.2),
+                            radiusProfile * randRange(1.2, 1.6),
+                            radiusProfile * randRange(0.9, 1.2),
+                            pick(cypressPalette)
+                        );
+                    }
+                }
+
+                // 2. Iconic Roman Umbrella Stone Pines (Pinus pinea)
+                function placeStonePine(x, z, scale) {
+                    const trunkH = 2.45 * scale;
+                    const lx = randRange(-0.06, 0.06);
+                    const lz = randRange(-0.06, 0.06);
+                    addTrunk(x, 0.13, z, 0.095 * scale, trunkH, lx, lz);
+
+                    const topX = x + Math.sin(lz) * trunkH;
+                    const topZ = z + Math.sin(lx) * trunkH;
+                    const topY = 0.13 + trunkH;
+
+                    // Broad flat-bottomed Mediterranean umbrella canopy
+                    for (let i = 0; i < 18; i++) {
+                        const ang = (i / 18) * Math.PI * 2 + randRange(-0.2, 0.2);
+                        const dist = (i < 6 ? randRange(0, 0.35) : randRange(0.4, 1.05)) * scale;
+                        const hOff = (1.0 - dist / (1.35 * scale)) * 0.38 * scale;
+                        addTuft(
+                            topX + Math.cos(ang) * dist,
+                            topY + hOff + randRange(-0.08, 0.12) * scale,
+                            topZ + Math.sin(ang) * dist,
+                            randRange(0.38, 0.62) * scale,
+                            randRange(0.22, 0.34) * scale,
+                            randRange(0.38, 0.62) * scale,
+                            pick(pinePalette)
+                        );
+                    }
+                }
+
+                // 3. Broadleaf Roman Boulevard Trees
+                function placeBroadleaf(x, z, scale) {
+                    const trunkH = 1.15 * scale;
+                    addTrunk(x, 0.13, z, 0.08 * scale, trunkH, 0, 0);
+                    const cy = 0.13 + trunkH + 0.55 * scale;
+                    for (let i = 0; i < 14; i++) {
+                        const a = rand() * Math.PI * 2;
+                        const r = randRange(0, 0.65) * scale;
+                        addTuft(
+                            x + Math.cos(a) * r,
+                            cy + randRange(-0.32, 0.42) * scale,
+                            z + Math.sin(a) * r,
+                            randRange(0.36, 0.56) * scale,
+                            randRange(0.32, 0.48) * scale,
+                            randRange(0.36, 0.56) * scale,
+                            pick(oakPalette)
+                        );
+                    }
+                }
+
+                // Cypress placements matching iconic Roman composition
+                const cypressList = [
+                    [-15.2, 5.8, 1.02], [-15.8, 4.7, 1.15], [-15.5, 3.6, 0.92], [-14.9, 2.4, 1.06],
+                    [-4.6, 16.5, 1.18], [-3.6, 17.0, 1.00], [-2.5, 16.6, 1.12],
+                    [-13.5, -10.0, 1.10], [-12.4, -10.8, 0.95], [-16.0, -5.5, 1.04],
+                    [15.8, -7.2, 1.08], [16.5, -6.0, 0.94],
+                    [1.2, -17.2, 1.05], [2.4, -17.1, 0.92], [3.5, -16.8, 1.12]
+                ];
+                cypressList.forEach(c => placeCypress(c[0], c[1], c[2]));
+
+                // Umbrella Stone Pines
+                const pineList = [
+                    [16.4, -9.2, 1.12], [17.4, -5.0, 0.92],
+                    [-12.5, 13.8, 0.96], [-6.2, -16.8, 1.06],
+                    [14.2, 11.4, 1.00]
+                ];
+                pineList.forEach(p => placeStonePine(p[0], p[1], p[2]));
+
+                // Broadleaf Mediterranean Oaks / Boulevard Trees (foreground right park)
+                const oakList = [
+                    [7.2, 16.4, 1.08], [9.5, 15.2, 0.95], [11.6, 13.4, 1.02],
+                    [15.5, 10.2, 0.88], [-9.2, 15.6, 0.92]
+                ];
+                oakList.forEach(o => placeBroadleaf(o[0], o[1], o[2]));
+
+                // Low mossy park bushes & garden hedgerows
+                for (let i = 0; i < 65; i++) {
+                    const ang = rand() * Math.PI * 2;
+                    const rad = randRange(16.9, 21.0);
+                    const x = Math.cos(ang) * rad;
+                    const z = Math.sin(ang) * rad * 0.92;
+                    // Keep clear of buildings on east/west sides
+                    if (Math.abs(x) > 13.8 && Math.abs(z) < 9.5) continue;
+                    addTuft(
+                        x, 0.25, z,
+                        randRange(0.22, 0.46),
+                        randRange(0.16, 0.30),
+                        randRange(0.22, 0.46),
+                        pick(oakPalette)
+                    );
+                }
+
+                // Instanced Foliage Mesh (organic dodecahedral flocked clusters)
+                const tuftMat = new THREE.MeshStandardMaterial({
+                    color: 0xffffff,
+                    roughness: 0.95,
+                    metalness: 0.0
+                });
+                const tuftInst = new THREE.InstancedMesh(
+                    new THREE.IcosahedronGeometry(1.0, 1),
+                    tuftMat,
+                    tuftMatrices.length
+                );
+                tuftInst.castShadow = true;
+                tuftInst.receiveShadow = true;
+                for (let i = 0; i < tuftMatrices.length; i++) {
+                    tuftInst.setMatrixAt(i, tuftMatrices[i]);
+                    tuftInst.setColorAt(i, tuftColors[i]);
+                }
+                tuftInst.instanceMatrix.needsUpdate = true;
+                if (tuftInst.instanceColor) tuftInst.instanceColor.needsUpdate = true;
+                group.add(tuftInst);
+
+                // Instanced Tree Trunks
+                const trunkInst = new THREE.InstancedMesh(
+                    new THREE.CylinderGeometry(0.65, 1.0, 1.0, 7),
+                    mats.bark,
+                    trunkMatrices.length
+                );
+                trunkInst.castShadow = true;
+                for (let i = 0; i < trunkMatrices.length; i++) {
+                    trunkInst.setMatrixAt(i, trunkMatrices[i]);
+                }
+                trunkInst.instanceMatrix.needsUpdate = true;
+                group.add(trunkInst);
+
+                return group;
+            }
+
+            /* =========================================================================
+               BUILD STREET LIFE: SCULPTED CARS, TOUR BUSES, STREETLAMPS & PEDESTRIANS
+               ========================================================================= */
+
+            function buildStreetLife(mats) {
+                const group = new THREE.Group();
+
+                // 1. Wrought-Iron Roman Streetlamps (26 around the piazza & boulevard)
+                const lampCount = 26;
+                const poleInst = new THREE.InstancedMesh(
+                    new THREE.CylinderGeometry(0.022, 0.042, 1.24, 6),
+                    mats.darkIron,
+                    lampCount
+                );
+                poleInst.castShadow = true;
+
+                const globeMat = new THREE.MeshStandardMaterial({
+                    color: 0xfff2d6,
+                    emissive: 0xffc770,
+                    emissiveIntensity: 1.35,
+                    roughness: 0.2
+                });
+                const globeInst = new THREE.InstancedMesh(
+                    new THREE.SphereGeometry(0.075, 8, 8),
+                    globeMat,
+                    lampCount
+                );
+
+                const dummy = new THREE.Object3D();
+                for (let i = 0; i < lampCount; i++) {
+                    const a = (i / lampCount) * Math.PI * 2;
+                    const x = 12.65 * Math.cos(a);
+                    const z = 10.75 * Math.sin(a);
+                    dummy.position.set(x, 0.68, z);
+                    dummy.rotation.set(0, 0, 0);
+                    dummy.scale.set(1, 1, 1);
+                    dummy.updateMatrix();
+                    poleInst.setMatrixAt(i, dummy.matrix);
+
+                    dummy.position.set(x, 1.32, z);
+                    dummy.updateMatrix();
+                    globeInst.setMatrixAt(i, dummy.matrix);
+                }
+                poleInst.instanceMatrix.needsUpdate = true;
+                globeInst.instanceMatrix.needsUpdate = true;
+                group.add(poleInst, globeInst);
+
+                // 2. Sculpted Miniature Cars & Roman Sightseeing Buses
+                const carColors = [0xa83e36, 0x36526d, 0xd9b343, 0xdad7ce, 0x42594d, 0x26282c, 0x838d96, 0x5c6f7e];
+                const glassMat = new THREE.MeshStandardMaterial({ color: 0x181e24, roughness: 0.18, metalness: 0.55 });
+                const headLightMat = new THREE.MeshBasicMaterial({ color: 0xfff5d6 });
+                const tailLightMat = new THREE.MeshBasicMaterial({ color: 0xcc2c24 });
+
+                function createVehicle(hex, isBus) {
+                    const v = new THREE.Group();
+                    const paint = new THREE.MeshStandardMaterial({
+                        color: hex,
+                        roughness: 0.34,
+                        metalness: 0.24
+                    });
+
+                    if (isBus) {
+                        const body = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.54, 1.78), paint);
+                        body.position.y = 0.34;
+                        body.castShadow = true;
+                        v.add(body);
+
+                        const roof = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.06, 1.70), mats.travertineLight);
+                        roof.position.y = 0.62;
+                        v.add(roof);
+
+                        // Roof AC pod
+                        const ac = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.07, 0.45), mats.sidewalk);
+                        ac.position.set(0, 0.67, -0.15);
+                        v.add(ac);
+
+                        const win = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.21, 1.56), glassMat);
+                        win.position.y = 0.43;
+                        v.add(win);
+
+                        // Headlights & Taillights
+                        for (const sx of [-0.21, 0.21]) {
+                            const hl = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.06, 0.04), headLightMat);
+                            hl.position.set(sx, 0.20, 0.89);
+                            v.add(hl);
+                            const tl = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.06, 0.04), tailLightMat);
+                            tl.position.set(sx, 0.22, -0.89);
+                            v.add(tl);
+                        }
+                    } else {
+                        const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.19, 0.98), paint);
+                        chassis.position.y = 0.17;
+                        chassis.castShadow = true;
+                        v.add(chassis);
+
+                        const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.17, 0.50), paint);
+                        cabin.position.set(0, 0.33, -0.05);
+                        cabin.castShadow = true;
+                        v.add(cabin);
+
+                        const win = new THREE.Mesh(new THREE.BoxGeometry(0.435, 0.125, 0.44), glassMat);
+                        win.position.set(0, 0.33, -0.05);
+                        v.add(win);
+
+                        for (const sx of [-0.15, 0.15]) {
+                            const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.03), headLightMat);
+                            hl.position.set(sx, 0.18, 0.49);
+                            v.add(hl);
+                            const tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.03), tailLightMat);
+                            tl.position.set(sx, 0.18, -0.49);
+                            v.add(tl);
+                        }
+                    }
+
+                    // 4 Miniature tires
+                    const wGeom = new THREE.CylinderGeometry(0.082, 0.082, 0.075, 8).rotateZ(Math.PI * 0.5);
+                    const zOff = isBus ? 0.56 : 0.30;
+                    const xOff = isBus ? 0.32 : 0.24;
+                    [[-xOff, zOff], [xOff, zOff], [-xOff, -zOff], [xOff, -zOff]].forEach(wp => {
+                        const w = new THREE.Mesh(wGeom, mats.darkIron);
+                        w.position.set(wp[0], 0.082, wp[1]);
+                        v.add(w);
+                    });
+
+                    return v;
+                }
+
+                // 16 animated vehicles smoothly orbiting in 2 counter-flowing lanes
+                const movingCount = 16;
+                for (let i = 0; i < movingCount; i++) {
+                    const lane = i % 2;
+                    const isBus = (i === 1 || i === 6 || i === 11 || i === 14);
+                    const hex = isBus ? (i % 2 === 0 ? 0xe4e0d5 : 0xd4a44a) : carColors[i % carColors.length];
+                    const mesh = createVehicle(hex, isBus);
+
+                    const a = lane === 0 ? 13.75 : 15.20;
+                    const b = lane === 0 ? 11.85 : 13.15;
+                    const dir = lane === 0 ? 1 : -1;
+                    const angle = (i / movingCount) * Math.PI * 2 + randRange(-0.12, 0.12);
+                    const speed = (isBus ? 0.034 : randRange(0.044, 0.062)) * dir;
+
+                    group.add(mesh);
+                    animatedVehicles.push({ mesh, a, b, angle, speed, dir });
+                }
+
+                // 4 parked classic Italian cars tucked neatly near the outer Roman curb
+                const parkedAngles = [0.35, 2.52, -0.42, -2.25];
+                parkedAngles.forEach((ang, idx) => {
+                    const car = createVehicle(carColors[(idx + 3) % carColors.length], false);
+                    const a = 16.0, b = 13.85;
+                    car.position.set(a * Math.cos(ang), 0.02, b * Math.sin(ang));
+                    car.rotation.y = Math.atan2(-a * Math.sin(ang), b * Math.cos(ang));
+                    group.add(car);
+                });
+
+                // 3. 180 Instanced Scale Pedestrians (1:350 Architectural Model Figurines)
+                const pedPositions = [];
+                // Piazza del Colosseo tourists & clustered sightseeing groups
+                for (let i = 0; i < 110; i++) {
+                    const ang = rand() * Math.PI * 2;
+                    const s = randRange(1.03, 1.18);
+                    pedPositions.push([10.55 * s * Math.cos(ang), 0.14, 8.70 * s * Math.sin(ang)]);
+                }
+                // Outer sidewalks & foreground park visitors
+                for (let i = 0; i < 50; i++) {
+                    const ang = rand() * Math.PI * 2;
+                    pedPositions.push([17.0 * Math.cos(ang) + randRange(-0.5, 0.5), 0.13, 14.9 * Math.sin(ang) + randRange(-0.5, 0.5)]);
+                }
+                // Tiny visitors standing on the reconstructed eastern Colosseum arena floor deck
+                for (let i = 0; i < 20; i++) {
+                    pedPositions.push([randRange(2.5, 4.7), 1.09, randRange(-1.7, 1.7)]);
+                }
+
+                const bodyInst = new THREE.InstancedMesh(
+                    new THREE.CylinderGeometry(0.042, 0.062, 0.25, 6),
+                    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88 }),
+                    pedPositions.length
+                );
+                bodyInst.castShadow = true;
+
+                const headInst = new THREE.InstancedMesh(
+                    new THREE.SphereGeometry(0.040, 6, 6),
+                    new THREE.MeshStandardMaterial({ color: 0xe6c1a2, roughness: 0.85 }),
+                    pedPositions.length
+                );
+
+                const coatPalette = [0x9e3d36, 0x364a63, 0xc7a354, 0x495b47, 0xd8d3c8, 0x5c463b, 0x2a2a2d, 0x825949];
+                const cObj = new THREE.Color();
+
+                pedPositions.forEach((p, idx) => {
+                    const hScale = randRange(0.90, 1.12);
+                    dummy.position.set(p[0], p[1] + 0.125 * hScale, p[2]);
+                    dummy.rotation.set(0, rand() * Math.PI * 2, 0);
+                    dummy.scale.set(1, hScale, 1);
+                    dummy.updateMatrix();
+                    bodyInst.setMatrixAt(idx, dummy.matrix);
+                    cObj.setHex(pick(coatPalette));
+                    bodyInst.setColorAt(idx, cObj);
+
+                    dummy.position.set(p[0], p[1] + 0.29 * hScale, p[2]);
+                    dummy.scale.set(1, 1, 1);
+                    dummy.updateMatrix();
+                    headInst.setMatrixAt(idx, dummy.matrix);
+                });
+                bodyInst.instanceMatrix.needsUpdate = true;
+                if (bodyInst.instanceColor) bodyInst.instanceColor.needsUpdate = true;
+                headInst.instanceMatrix.needsUpdate = true;
+                group.add(bodyInst, headInst);
+
+                return group;
+            }
+
+            /* =========================================================================
+               MUSEUM SPOTLIGHTING & SUBTLE ARCHITECTURAL ACCENT LIGHTS
+               ========================================================================= */
+
+            function setupMuseumLighting() {
+                // Soft warm gallery ambient hemisphere
+                const hemi = new THREE.HemisphereLight(0xfff0d8, 0x382e26, 0.44);
+                scene.add(hemi);
+
+                // Primary Warm Overhead Museum Exhibition Spotlight (sharp soft-edged macro shadows)
+                const keyLight = new THREE.DirectionalLight(0xffe7c4, 1.55);
+                keyLight.position.set(18, 34, 16);
+                keyLight.castShadow = true;
+                keyLight.shadow.mapSize.width = 2048;
+                keyLight.shadow.mapSize.height = 2048;
+                keyLight.shadow.camera.near = 8;
+                keyLight.shadow.camera.far = 75;
+                const d = 25;
+                keyLight.shadow.camera.left = -d;
+                keyLight.shadow.camera.right = d;
+                keyLight.shadow.camera.top = d;
+                keyLight.shadow.camera.bottom = -d;
+                keyLight.shadow.bias = -0.0004;
+                keyLight.shadow.normalBias = 0.035;
+                scene.add(keyLight);
+
+                // Focused warm halogen museum spot directly above the Colosseum centerpiece
+                const centerSpot = new THREE.SpotLight(0xffebd0, 0.95, 70, Math.PI * 0.24, 0.68, 1.1);
+                centerSpot.position.set(-4, 34, 8);
+                centerSpot.target.position.set(0, 1.2, 0);
+                scene.add(centerSpot, centerSpot.target);
+
+                // Subtle cool-neutral museum fill from opposite side to lift arch shadow interiors
+                const fillLight = new THREE.DirectionalLight(0xc8d8ee, 0.36);
+                fillLight.position.set(-24, 16, -16);
+                scene.add(fillLight);
+
+                // Warm rim backlight sculpting the 4-story travertine crown & cypress edges
+                const rimLight = new THREE.SpotLight(0xffcf94, 0.78, 85, Math.PI * 0.34, 0.78, 1.0);
+                rimLight.position.set(-14, 20, -28);
+                rimLight.target.position.set(0, 2.5, 0);
+                scene.add(rimLight, rimLight.target);
+
+                // Delicate warm miniature uplight hidden inside the Colosseum hypogeum
+                const innerGlow = new THREE.PointLight(0xffc985, 0.42, 16, 1.6);
+                innerGlow.position.set(0, 1.6, 0);
+                scene.add(innerGlow);
+            }
+
+            /* =========================================================================
+               CUSTOM WEBGL OPTICAL TILT-SHIFT BOKEH + FXAA + PHOTOGRAPHIC GRADING PASS
+               ========================================================================= */
+
+            function setupPostProcessing(width, height) {
+                const pr = Math.min(window.devicePixelRatio || 1, 2);
+                renderTarget = new THREE.WebGLRenderTarget(
+                    Math.floor(width * pr),
+                    Math.floor(height * pr),
+                    {
+                        minFilter: THREE.LinearFilter,
+                        magFilter: THREE.LinearFilter,
+                        format: THREE.RGBAFormat
+                    }
+                );
+
+                postScene = new THREE.Scene();
+                postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+                postMaterial = new THREE.ShaderMaterial({
+                    uniforms: {
+                        tDiffuse: { value: renderTarget.texture },
+                        uResolution: { value: new THREE.Vector2(width * pr, height * pr) },
+                        uFocusY: { value: 0.49 },
+                        uFocusBand: { value: 0.14 },
+                        uBlurStrength: { value: 6.2 },
+                        uTime: { value: 0.0 }
+                    },
+                    vertexShader: `
+                        varying vec2 vUv;
+                        void main() {
+                            vUv = uv;
+                            gl_Position = vec4(position.xy, 0.0, 1.0);
+                        }
+                    `,
+                    fragmentShader: `
+                        uniform sampler2D tDiffuse;
+                        uniform vec2 uResolution;
+                        uniform float uFocusY;
+                        uniform float uFocusBand;
+                        uniform float uBlurStrength;
+                        uniform float uTime;
+                        varying vec2 vUv;
+
+                        // Lightweight luma helper for FXAA & highlight bokeh weighting
+                        float luma(vec3 c) {
+                            return dot(c, vec3(0.299, 0.587, 0.114));
+                        }
+
+                        // Subtle FXAA sample inside the sharp macro focal band
+                        vec3 sampleFXAA(vec2 uv, vec2 px) {
+                            vec3 rgbM  = texture2D(tDiffuse, uv).rgb;
+                            vec3 rgbNW = texture2D(tDiffuse, uv + vec2(-1.0, -1.0) * px).rgb;
+                            vec3 rgbNE = texture2D(tDiffuse, uv + vec2( 1.0, -1.0) * px).rgb;
+                            vec3 rgbSW = texture2D(tDiffuse, uv + vec2(-1.0,  1.0) * px).rgb;
+                            vec3 rgbSE = texture2D(tDiffuse, uv + vec2( 1.0,  1.0) * px).rgb;
+
+                            float lM  = luma(rgbM);
+                            float lNW = luma(rgbNW);
+                            float lNE = luma(rgbNE);
+                            float lSW = luma(rgbSW);
+                            float lSE = luma(rgbSE);
+
+                            float lMin = min(lM, min(min(lNW, lNE), min(lSW, lSE)));
+                            float lMax = max(lM, max(max(lNW, lNE), max(lSW, lSE)));
+
+                            vec2 dir;
+                            dir.x = -((lNW + lNE) - (lSW + lSE));
+                            dir.y =  ((lNW + lSW) - (lNE + lSE));
+
+                            float dirReduce = max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078125);
+                            float rcpDirMin = 1.0 / (min(abs(dir.x), abs(dir.y)) + dirReduce);
+                            dir = clamp(dir * rcpDirMin, vec2(-4.0), vec2(4.0)) * px;
+
+                            vec3 rgbA = 0.5 * (
+                                texture2D(tDiffuse, uv + dir * (1.0 / 3.0 - 0.5)).rgb +
+                                texture2D(tDiffuse, uv + dir * (2.0 / 3.0 - 0.5)).rgb
+                            );
+                            vec3 rgbB = rgbA * 0.5 + 0.25 * (
+                                texture2D(tDiffuse, uv + dir * -0.5).rgb +
+                                texture2D(tDiffuse, uv + dir *  0.5).rgb
+                            );
+
+                            float lB = luma(rgbB);
+                            return (lB < lMin || lB > lMax) ? rgbA : rgbB;
+                        }
+
+                        // Subtle photographic sensor grain
+                        float hash12(vec2 p) {
+                            vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+                            p3 += dot(p3, p3.yzx + 33.33);
+                            return fract((p3.x + p3.y) * p3.z);
+                        }
+
+                        void main() {
+                            vec2 px = 1.0 / uResolution;
+                            float aspect = uResolution.x / uResolution.y;
+
+                            // Compute optical macro tilt-shift Circle of Confusion (CoC)
+                            // Slightly curved focal plane mimicking a real 85mm TS-E museum macro lens
+                            float distY = abs(vUv.y - uFocusY);
+                            float radialBias = length((vUv - vec2(0.5, uFocusY)) * vec2(0.42, 0.0));
+                            float coc = smoothstep(uFocusBand, 0.52, distY + radialBias * 0.24);
+                            // Stronger dreamy bokeh in upper background museum hall
+                            if (vUv.y > uFocusY) {
+                                coc = pow(coc, 0.88) * 1.18;
+                            }
+
+                            vec3 color;
+                            if (coc < 0.02) {
+                                color = sampleFXAA(vUv, px);
+                            } else {
+                                // 20-tap Golden-Angle Vogel Disk Bokeh with warm highlight bloom weighting
+                                vec3 acc = vec3(0.0);
+                                float totalW = 0.0;
+                                float radius = coc * uBlurStrength;
+                                const float GOLDEN_ANGLE = 2.39996323;
+
+                                for (int i = 0; i < 20; i++) {
+                                    float fi = float(i);
+                                    float r = sqrt((fi + 0.5) / 20.0) * radius;
+                                    float theta = fi * GOLDEN_ANGLE;
+                                    vec2 offset = vec2(cos(theta) / aspect, sin(theta)) * r * 0.0022;
+                                    vec3 s = texture2D(tDiffuse, clamp(vUv + offset, 0.001, 0.999)).rgb;
+                                    // Boost weight on warm luminous highlights for creamy photographic bokeh
+                                    float w = 1.0 + pow(max(0.0, luma(s) - 0.55), 2.0) * 3.0;
+                                    acc += s * w;
+                                    totalW += w;
+                                }
+                                color = acc / totalW;
+                            }
+
+                            // Subtle warm museum photographic S-curve & micro-contrast
+                            color = mix(color, color * color * (3.0 - 2.0 * color), 0.16);
+                            color *= vec3(1.03, 1.01, 0.975);
+
+                            // Soft optical museum lens vignette
+                            vec2 vPos = (vUv - 0.5) * vec2(1.15, 1.15);
+                            float vig = 1.0 - smoothstep(0.42, 0.96, length(vPos));
+                            color *= mix(0.56, 1.0, vig);
+
+                            // Ultra-fine film grain for macro photography realism
+                            float grain = (hash12(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.016;
+                            color += grain;
+
+                            gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+                        }
+                    `
+                });
+
+                const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMaterial);
+                postScene.add(quad);
+            }
+
+            /* =========================================================================
+               MOUSE & TOUCH ORBIT CONTROLS
+               ========================================================================= */
+
+            function setupControls() {
+                const dom = renderer.domElement;
+
+                function pauseAuto() {
+                    orbit.autoRotate = false;
+                    orbit.idleTime = 0;
+                }
+
+                dom.addEventListener('mousedown', (e) => {
+                    orbit.isDragging = true;
+                    orbit.lastX = e.clientX;
+                    orbit.lastY = e.clientY;
+                    pauseAuto();
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!orbit.isDragging) return;
+                    const dx = e.clientX - orbit.lastX;
+                    const dy = e.clientY - orbit.lastY;
+                    orbit.lastX = e.clientX;
+                    orbit.lastY = e.clientY;
+
+                    orbit.targetTheta -= dx * 0.0062;
+                    orbit.targetPhi = Math.max(0.32, Math.min(1.34, orbit.targetPhi - dy * 0.0052));
+                });
+
+                window.addEventListener('mouseup', () => {
+                    orbit.isDragging = false;
+                });
+
+                dom.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    orbit.targetRadius = Math.max(20, Math.min(60, orbit.targetRadius + e.deltaY * 0.028));
+                    pauseAuto();
+                }, { passive: false });
+
+                dom.addEventListener('touchstart', (e) => {
+                    pauseAuto();
+                    if (e.touches.length === 1) {
+                        orbit.isDragging = true;
+                        orbit.lastX = e.touches[0].clientX;
+                        orbit.lastY = e.touches[0].clientY;
+                    } else if (e.touches.length === 2) {
+                        orbit.isDragging = false;
+                        orbit.pinchDist = Math.hypot(
+                            e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY
+                        );
+                    }
+                }, { passive: true });
+
+                dom.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    if (e.touches.length === 1 && orbit.isDragging) {
+                        const dx = e.touches[0].clientX - orbit.lastX;
+                        const dy = e.touches[0].clientY - orbit.lastY;
+                        orbit.lastX = e.touches[0].clientX;
+                        orbit.lastY = e.touches[0].clientY;
+
+                        orbit.targetTheta -= dx * 0.0072;
+                        orbit.targetPhi = Math.max(0.32, Math.min(1.34, orbit.targetPhi - dy * 0.0058));
+                    } else if (e.touches.length === 2) {
+                        const dist = Math.hypot(
+                            e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY
+                        );
+                        const delta = orbit.pinchDist - dist;
+                        orbit.pinchDist = dist;
+                        orbit.targetRadius = Math.max(20, Math.min(60, orbit.targetRadius + delta * 0.085));
+                    }
+                }, { passive: false });
+
+                dom.addEventListener('touchend', () => {
+                    orbit.isDragging = false;
+                });
+            }
+
+            /* =========================================================================
+               INITIALIZATION & MAIN RENDER LOOP
+               ========================================================================= */
+
+            function init() {
+                container = document.getElementById('canvas-container');
+                clock = new THREE.Clock();
+
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+
+                scene = new THREE.Scene();
+                scene.background = new THREE.Color(0x110f0d);
+                scene.fog = new THREE.FogExp2(0x12100e, 0.0072);
+
+                // Telephoto macro lens FOV (31 deg) for genuine miniature depth compression
+                camera = new THREE.PerspectiveCamera(31, w / h, 0.5, 180);
+
+                renderer = new THREE.WebGLRenderer({
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
+                renderer.setSize(w, h);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.shadowMap.enabled = true;
+                renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                renderer.outputEncoding = THREE.sRGBEncoding;
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.06;
+                container.appendChild(renderer.domElement);
+
+                // Bake procedural museum studio PBR environment map
+                scene.environment = buildMuseumEnvironment();
+
+                // Build procedural miniature texture & material library
+                const trav = createTravertineSet();
+                const brick = createRomanBrickSet();
+                const cobble = createSampietriniSet();
+                const roof = createRoofTileSet();
+
+                const mats = {
+                    travertine: new THREE.MeshStandardMaterial({
+                        map: trav.map,
+                        bumpMap: trav.bumpMap,
+                        bumpScale: 0.075,
+                        roughness: 0.91,
+                        metalness: 0.02
+                    }),
+                    travertineLight: new THREE.MeshStandardMaterial({
+                        color: 0xe6d8c0,
+                        map: trav.map,
+                        bumpMap: trav.bumpMap,
+                        bumpScale: 0.045,
+                        roughness: 0.88,
+                        metalness: 0.02
+                    }),
+                    travertineDark: new THREE.MeshStandardMaterial({
+                        color: 0xb6a184,
+                        map: trav.map,
+                        bumpMap: trav.bumpMap,
+                        bumpScale: 0.065,
+                        roughness: 0.93,
+                        metalness: 0.02
+                    }),
+                    romanBrick: new THREE.MeshStandardMaterial({
+                        map: brick.map,
+                        bumpMap: brick.bumpMap,
+                        bumpScale: 0.06,
+                        roughness: 0.94,
+                        metalness: 0.01
+                    }),
+                    cobble: new THREE.MeshStandardMaterial({
+                        map: cobble.map,
+                        bumpMap: cobble.bumpMap,
+                        bumpScale: 0.06,
+                        roughness: 0.88,
+                        metalness: 0.03
+                    }),
+                    road: new THREE.MeshStandardMaterial({
+                        color: 0x8a847c,
+                        map: cobble.map,
+                        bumpMap: cobble.bumpMap,
+                        bumpScale: 0.045,
+                        roughness: 0.85,
+                        metalness: 0.04
+                    }),
+                    piazzaStone: new THREE.MeshStandardMaterial({
+                        color: 0xd0c4ae,
+                        map: trav.map,
+                        bumpMap: trav.bumpMap,
+                        bumpScale: 0.025,
+                        roughness: 0.90,
+                        metalness: 0.02
+                    }),
+                    sidewalk: new THREE.MeshStandardMaterial({
+                        color: 0xc2b6a2,
+                        roughness: 0.92,
+                        metalness: 0.01
+                    }),
+                    roofTile: new THREE.MeshStandardMaterial({
+                        map: roof.map,
+                        bumpMap: roof.bumpMap,
+                        bumpScale: 0.065,
+                        roughness: 0.88,
+                        metalness: 0.02
+                    }),
+                    walnut: new THREE.MeshStandardMaterial({
+                        map: createWalnutTexture(),
+                        roughness: 0.30,
+                        metalness: 0.08
+                    }),
+                    brass: new THREE.MeshStandardMaterial({
+                        color: 0xc4a056,
+                        roughness: 0.28,
+                        metalness: 0.85
+                    }),
+                    exhibitionSlate: new THREE.MeshStandardMaterial({
+                        color: 0x262422,
+                        roughness: 0.58,
+                        metalness: 0.12
+                    }),
+                    turf: new THREE.MeshStandardMaterial({
+                        map: createFlockedTurfTexture(),
+                        roughness: 0.98,
+                        metalness: 0.0
+                    }),
+                    soil: new THREE.MeshStandardMaterial({
+                        color: 0x76644f,
+                        roughness: 0.98
+                    }),
+                    arenaSand: new THREE.MeshStandardMaterial({
+                        color: 0xdccaa8,
+                        roughness: 0.95
+                    }),
+                    bark: new THREE.MeshStandardMaterial({
+                        color: 0x4b3729,
+                        roughness: 0.95
+                    }),
+                    darkIron: new THREE.MeshStandardMaterial({
+                        color: 0x202124,
+                        roughness: 0.48,
+                        metalness: 0.52
+                    }),
+                    shadowCore: new THREE.MeshStandardMaterial({
+                        color: 0x1e1915,
+                        roughness: 0.98
+                    })
+                };
+
+                // Assemble full museum exhibition diorama
+                const diorama = new THREE.Group();
+                diorama.add(buildMuseumHallAndPedestal(mats));
+                diorama.add(buildColosseum(mats));
+                diorama.add(buildRomanCity(mats));
+                diorama.add(buildFoliage(mats));
+                diorama.add(buildStreetLife(mats));
+                scene.add(diorama);
+
+                setupMuseumLighting();
+                setupPostProcessing(w, h);
+                setupControls();
+
+                window.addEventListener('resize', onResize);
+            }
+
+            function onResize() {
+                if (!container || !camera || !renderer) return;
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                const pr = Math.min(window.devicePixelRatio || 1, 2);
+
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+
+                if (renderTarget && postMaterial) {
+                    renderTarget.setSize(Math.floor(w * pr), Math.floor(h * pr));
+                    postMaterial.uniforms.uResolution.value.set(w * pr, h * pr);
+                }
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const dt = Math.min(clock.getDelta(), 0.05);
+
+                // Resume gentle museum showcase rotation after 8 seconds of idle time
+                if (!orbit.isDragging && !orbit.autoRotate) {
+                    orbit.idleTime += dt;
+                    if (orbit.idleTime > 8.0) orbit.autoRotate = true;
+                }
+                if (orbit.autoRotate) {
+                    orbit.targetTheta += dt * 0.052;
+                }
+
+                // Damped smooth orbit camera
+                orbit.theta += (orbit.targetTheta - orbit.theta) * 0.07;
+                orbit.phi += (orbit.targetPhi - orbit.phi) * 0.07;
+                orbit.radius += (orbit.targetRadius - orbit.radius) * 0.08;
+
+                const sinP = Math.sin(orbit.phi);
+                camera.position.set(
+                    orbit.radius * sinP * Math.sin(orbit.theta),
+                    orbit.radius * Math.cos(orbit.phi),
+                    orbit.radius * sinP * Math.cos(orbit.theta)
+                );
+                camera.lookAt(orbit.lookAt);
+
+                // Smoothly animate miniature Italian cars & buses around the Roman ring road
+                for (let i = 0; i < animatedVehicles.length; i++) {
+                    const v = animatedVehicles[i];
+                    v.angle += v.speed * dt;
+                    const x = v.a * Math.cos(v.angle);
+                    const z = v.b * Math.sin(v.angle);
+                    v.mesh.position.set(x, 0.02, z);
+
+                    const tx = -v.a * Math.sin(v.angle) * v.dir;
+                    const tz = v.b * Math.cos(v.angle) * v.dir;
+                    v.mesh.rotation.y = Math.atan2(tx, tz);
+                }
+
+                // Pass 1: Render 3D diorama scene into offscreen render target
+                renderer.setRenderTarget(renderTarget);
+                renderer.render(scene, camera);
+
+                // Pass 2: Optical Macro Tilt-Shift Bokeh + FXAA + Museum Color Grading to screen
+                postMaterial.uniforms.uTime.value += dt;
+                renderer.setRenderTarget(null);
+                renderer.render(postScene, postCamera);
+            }
+
+            window.onload = function () {
+                try {
+                    init();
+                    animate();
+                } catch (err) {
+                    console.error('Diorama initialization failed:', err);
+                }
+            };
+        })();
+    </script>
+
+    <script>
+      (()=>{const ui=document.getElementById('birthdayUI'),modal=document.getElementById('birthdayModal');
+      const open=()=>modal.classList.add('open'),close=()=>modal.classList.remove('open');
+      document.getElementById('openLetter').addEventListener('click',open);
+      document.getElementById('closeLetter').addEventListener('click',close);
+      modal.addEventListener('click',e=>{if(e.target===modal)close()});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+      document.getElementById('exploreScene').addEventListener('click',()=>ui.classList.add('hide-hero'));
+      document.getElementById('reopenHero').addEventListener('click',()=>ui.classList.remove('hide-hero'));
+      })();
+    </script>
+
+</body>
+</html>
